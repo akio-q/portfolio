@@ -1,283 +1,284 @@
 @media (max-width: 1350px) {
-    .sidepanel {
-        display: none;
-    }
+  .sidepanel {
+    display: none;
+  }
 }
 
 @media (max-width: 1200px) {
-    .container {
-        max-width: 960px;
+  .container {
+    max-width: 960px;
+  }
+  .about {
+    &__wrapper {
+      grid-template-columns: 400px 510px;
+      column-gap: 40px;
     }
-    .about {
-        &__wrapper {
-            grid-template-columns: 400px 510px;
-            column-gap: 40px;
-        }
-        &__descr {
-            padding-right: 40px;
-        }
-        &__skills {
-            grid-template-columns: repeat(2,250px);;
-            column-gap: 20px;
-            &-item {
-                grid-template-columns: 40px 195px;
-                column-gap: 15px;
-            }
-        }
+    &__descr {
+      padding-right: 40p x;
     }
-    .resume {
-        &__wrapper {
-            grid-template-columns: repeat(2, 345px);
-        }
+    &__skills {
+      grid-template-columns: repeat(2, 250px);
+      column-gap: 20px;
+      &-item {
+        grid-template-columns: 40px 195px;
+        column-gap: 15px;
+      }
     }
-    .skills {
-        &__wrapper {
-            grid-template-columns: repeat(3, 270px);
-            justify-content: center;
-        }
-        &__ratings {
-            margin-top: 80px;
-            grid-template-columns: repeat(2, 350px);
-            justify-content: center;
-            column-gap: 100px;
-        }
+  }
+  .resume {
+    &__wrapper {
+      grid-template-columns: repeat(2, 345px);
     }
-    .portfolio {
-        &__wrapper {
-            grid-template-columns: repeat(auto-fit, 280px);
-            grid-auto-rows: 280px;
-            justify-content: center;
-            .horizontal, .vertical {
-                grid-row: unset;
-                grid-column: unset;
-            }
-        }
+  }
+  .skills {
+    &__wrapper {
+      grid-template-columns: repeat(3, 270px);
+      justify-content: center;
     }
-    .contacts {
-        &__wrapper {
-            grid-template-columns: 400px 530px;
-        }
-        &__form {
-            grid-template-columns: repeat(2, 260px);
-        }
+    &__ratings {
+      margin-top: 80px;
+      grid-template-columns: repeat(2, 350px);
+      justify-content: center;
+      column-gap: 100px;
     }
+  }
+  .portfolio {
+    &__wrapper {
+      grid-template-columns: repeat(auto-fit, 280px);
+      grid-auto-rows: 280px;
+      justify-content: center;
+      .horizontal,
+      .vertical {
+        grid-row: unset;
+        grid-column: unset;
+      }
+    }
+  }
+  .contacts {
+    &__wrapper {
+      grid-template-columns: 400px 530px;
+    }
+    &__form {
+      grid-template-columns: repeat(2, 260px);
+    }
+  }
 }
 
 @media (max-width: 992px) {
-    .container {
-        max-width: 720px;
+  .container {
+    max-width: 720px;
+  }
+  .title {
+    &_fz36 {
+      font-size: 30px;
     }
-    .title {
-        &_fz36 {
-            font-size: 30px;
-        }
+  }
+  .about {
+    &__wrapper {
+      grid-template-columns: 300px 380px;
     }
-    .about {
-        &__wrapper {
-            grid-template-columns: 300px 380px;
-        }
-        &__descr {
-            padding-right: 0;
-        }
-        &__skills {
-            grid-template-columns: 380px;
-            grid-auto-rows: minmax(115px, auto);
-            &-item {
-                grid-template-columns: 40px 320px;
-                column-gap: 20px;
-            }
-        }
+    &__descr {
+      padding-right: 0;
     }
-    .pageup {
-        bottom: 10px;
-        right: 10px;
+    &__skills {
+      grid-template-columns: 380px;
+      grid-auto-rows: minmax(115px, auto);
+      &-item {
+        grid-template-columns: 40px 320px;
+        column-gap: 20px;
+      }
     }
-    .resume {
-        &__wrapper {
-            grid-template-columns: repeat(2, 225px);
-        }
+  }
+  .pageup {
+    bottom: 10px;
+    right: 10px;
+  }
+  .resume {
+    &__wrapper {
+      grid-template-columns: repeat(2, 225px);
     }
-    .skills {
-        &__wrapper {
-            grid-template-columns: repeat(2,270px);
-        }
-        &__ratings {
-            grid-template-columns: repeat(2, 310px);
-            column-gap: 50px;
-        }
+  }
+  .skills {
+    &__wrapper {
+      grid-template-columns: repeat(2, 270px);
     }
-    .portfolio {
-        &__wrapper {
-            gap: 10px;
-        }
+    &__ratings {
+      grid-template-columns: repeat(2, 310px);
+      column-gap: 50px;
     }
-    .price {
-        &__wrapper {
-            padding: 0;
-            grid-template-columns: repeat(auto-fit, 335px);
-        }
+  }
+  .portfolio {
+    &__wrapper {
+      gap: 10px;
     }
-    .contacts {
-        &__btn {
-            padding: 12px 25px;
-        }
-        &__wrapper {
-            grid-template-columns: 300px 400px;
-        }
-        &__form {
-            grid-template-columns: repeat(2, 195px);
-        }
+  }
+  .price {
+    &__wrapper {
+      padding: 0;
+      grid-template-columns: repeat(auto-fit, 335px);
     }
+  }
+  .contacts {
+    &__btn {
+      padding: 12px 25px;
+    }
+    &__wrapper {
+      grid-template-columns: 300px 400px;
+    }
+    &__form {
+      grid-template-columns: repeat(2, 195px);
+    }
+  }
 }
 
 @media (max-width: 768px) {
-    .container {
-        max-width: 540px;
+  .container {
+    max-width: 540px;
+  }
+  .title {
+    &_fz48 {
+      font-size: 28px;
     }
-    .title {
-        &_fz48 {
-            font-size: 28px;
-        }
+  }
+  .promo {
+    &__title {
+      line-height: 39px;
+      width: 375px;
     }
-    .promo {
-        &__title {
-            line-height: 39px;
-            width: 375px;
-        }
-        &__subtitle {
-            font-size: 14px;
-        }
+    &__subtitle {
+      font-size: 14px;
     }
-    .hamburger {
-        right: 20px;
+  }
+  .hamburger {
+    right: 20px;
+  }
+  .about {
+    padding-top: 40px;
+    &__wrapper {
+      grid-template: 400px auto auto/ 1fr;
     }
-    .about {
-        padding-top: 40px;
-        &__wrapper {
-            grid-template: 400px auto auto/ 1fr;
-        }
-        &__photo {
-            grid-row: unset
-        }
-        &__skills {
-            grid-template-columns: repeat(2, 240px);
-            column-gap: 30px;
-            &-item {
-                grid-template-columns: 40px 200px;
-                column-gap: 20px;
-            }
-        }
+    &__photo {
+      grid-row: unset;
     }
-    .resume {
-        padding-top: 80px;
-        &__wrapper {
-            grid-template-columns: 410px;
-            row-gap: 60px;
-        }
+    &__skills {
+      grid-template-columns: repeat(2, 240px);
+      column-gap: 30px;
+      &-item {
+        grid-template-columns: 40px 200px;
+        column-gap: 20px;
+      }
     }
-    .skills {
-        padding-top: 80px;
-        &__wrapper {
-            grid-template-columns: repeat(2,270px);
-        }
-        &__ratings {
-            grid-template-columns: 400px;
-        }
+  }
+  .resume {
+    padding-top: 80px;
+    &__wrapper {
+      grid-template-columns: 410px;
+      row-gap: 60px;
     }
-    .portfolio {
-        padding-top: 80px;
+  }
+  .skills {
+    padding-top: 80px;
+    &__wrapper {
+      grid-template-columns: repeat(2, 270px);
     }
-    .price {
-        padding-top: 60px;
-        &__wrapper {
-            grid-template-columns: repeat(auto-fit, 420px);
-            justify-content: center;
-            row-gap: 30px;
-        }
+    &__ratings {
+      grid-template-columns: 400px;
     }
-    .contacts {
-        padding-top: 80px;
-        &__wrapper {
-            grid-template-columns: 1fr;
-        }
-        &__photo {
-            display: none;
-        }
-        &__form {
-            grid-template-columns: repeat(2, 260px);
-        }
+  }
+  .portfolio {
+    padding-top: 80px;
+  }
+  .price {
+    padding-top: 60px;
+    &__wrapper {
+      grid-template-columns: repeat(auto-fit, 420px);
+      justify-content: center;
+      row-gap: 30px;
     }
-    .footer {
-        margin-top: 50px;
+  }
+  .contacts {
+    padding-top: 80px;
+    &__wrapper {
+      grid-template-columns: 1fr;
     }
+    &__photo {
+      display: none;
+    }
+    &__form {
+      grid-template-columns: repeat(2, 260px);
+    }
+  }
+  .footer {
+    margin-top: 50px;
+  }
 }
 
 @media (max-width: 576px) {
-    .container {
-        max-width: 100%;
-        padding: 0 10px;
+  .container {
+    max-width: 100%;
+    padding: 0 10px;
+  }
+  .title {
+    &_fz48 {
+      font-size: 22px;
+      width: 300px;
     }
-    .title {
-        &_fz48 {
-            font-size: 22px;
-            width: 300px;
-        }
-        &_fz36 {
-            font-size: 24px;
-        }
+    &_fz36 {
+      font-size: 24px;
     }
-    .promo {
-        background: url('../img/main_background.png') no-repeat 30% / cover;
-        &__btns {
-            margin-top: 35px;
-        }
+  }
+  .promo {
+    background: url("../img/main_background.png") no-repeat 30% / cover;
+    &__btns {
+      margin-top: 35px;
     }
-    .menu {
-        &__block {
-            padding-left: 20px;
-            width: 250px;
-        }
+  }
+  .menu {
+    &__block {
+      padding-left: 20px;
+      width: 250px;
     }
-    .about {
-        &__wrapper {
-            grid-template: 340px auto auto/ 1fr;
-        }
-        &__skills {
-            grid-template-columns: 1fr;
-        }
+  }
+  .about {
+    &__wrapper {
+      grid-template: 340px auto auto/ 1fr;
     }
-    .resume {
-        &__wrapper {
-            padding: 50px 0 0 5px;
-            grid-template-columns: 275px;
-        }
+    &__skills {
+      grid-template-columns: 1fr;
     }
-    .skills {
-        &__wrapper {
-            grid-template-columns: 270px;
-        }
-        &__ratings {
-            grid-template-columns: 300px;
-        }
+  }
+  .resume {
+    &__wrapper {
+      padding: 50px 0 0 5px;
+      grid-template-columns: 275px;
     }
-    .price {
-        &__wrapper {
-            margin-top: 30px;
-            grid-template-columns: repeat(auto-fit, 300px);
-            row-gap: 20px;
-        }
+  }
+  .skills {
+    &__wrapper {
+      grid-template-columns: 270px;
     }
-    .contacts {
-        padding-top: 80px;
-        &__form {
-            grid-template: 50px 50px 190px minmax(45px, auto) / 1fr;
-            row-gap: 20px;
-        }
-        &__input {
-            grid-column: 1 / 3;
-        }
-        &__btn { 
-            margin: 0 auto;
-        }
+    &__ratings {
+      grid-template-columns: 300px;
     }
+  }
+  .price {
+    &__wrapper {
+      margin-top: 30px;
+      grid-template-columns: repeat(auto-fit, 300px);
+      row-gap: 20px;
+    }
+  }
+  .contacts {
+    padding-top: 80px;
+    &__form {
+      grid-template: 50px 50px 190px minmax(45px, auto) / 1fr;
+      row-gap: 20px;
+    }
+    &__input {
+      grid-column: 1 / 3;
+    }
+    &__btn {
+      margin: 0 auto;
+    }
+  }
 }

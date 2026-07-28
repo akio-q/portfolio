@@ -1,525 +1,782 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <title>Valentyn Vovk</title>
-    <meta name="title" content="Valentyn Vovk's Portfolio">
-    <meta name="description" content="Hi there! This is my portfolio, here you can find information about me and my works.">
+    <meta name="title" content="Valentyn Vovk's Portfolio" />
+    <meta
+      name="description"
+      content="Hi there! This is my portfolio, here you can find information about me and my works."
+    />
 
     <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://valentyn-vovk.netlify.app/">
-    <meta property="og:title" content="Valentyn Vovk's Portfolio">
-    <meta property="og:description" content="Hi there! This is my portfolio, here you can find information about me and my works.">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image" content="https://valentyn-vovk.netlify.app/img/main_background.png">
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://valentyn-vovk.netlify.app/" />
+    <meta property="og:title" content="Valentyn Vovk's Portfolio" />
+    <meta
+      property="og:description"
+      content="Hi there! This is my portfolio, here you can find information about me and my works."
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image"
+      content="https://valentyn-vovk.netlify.app/img/main_background.png"
+    />
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://valentyn-vovk.netlify.app/"> 
-    <meta property="twitter:title" content="Valentyn Vovk's Portfolio">
-    <meta property="twitter:description" content="Hi there! This is my portfolio, here you can find information about me and my works.">
-    <meta property="twitter:image:width" content="1200">
-    <meta property="twitter:image:height" content="630">
-    <meta property="twitter:image" content="https://valentyn-vovk.netlify.app/img/main_background.png">
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://valentyn-vovk.netlify.app/" />
+    <meta property="twitter:title" content="Valentyn Vovk's Portfolio" />
+    <meta
+      property="twitter:description"
+      content="Hi there! This is my portfolio, here you can find information about me and my works."
+    />
+    <meta property="twitter:image:width" content="1200" />
+    <meta property="twitter:image:height" content="630" />
+    <meta
+      property="twitter:image"
+      content="https://valentyn-vovk.netlify.app/img/main_background.png"
+    />
 
     <!-- Favicon -->
-    <link rel="apple-touch-icon" sizes="57x57" href="./icons/favicon/apple-icon-57x57.png">
-    <link rel="apple-touch-icon" sizes="60x60" href="./icons/favicon/apple-icon-60x60.png">
-    <link rel="apple-touch-icon" sizes="72x72" href="./icons/favicon/apple-icon-72x72.png">
-    <link rel="apple-touch-icon" sizes="76x76" href="./icons/favicon/apple-icon-76x76.png">
-    <link rel="apple-touch-icon" sizes="114x114" href="./icons/favicon/apple-icon-114x114.png">
-    <link rel="apple-touch-icon" sizes="120x120" href="./icons/favicon/apple-icon-120x120.png">
-    <link rel="apple-touch-icon" sizes="144x144" href="./icons/favicon/apple-icon-144x144.png">
-    <link rel="apple-touch-icon" sizes="152x152" href="./icons/favicon/apple-icon-152x152.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="./icons/favicon/apple-icon-180x180.png">
-    <link rel="icon" type="image/png" sizes="192x192"  href="./icons/favicon/android-icon-192x192.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="96x96" href="./icons/favicon/favicon-96x96.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon/favicon-16x16.png">
-    <link rel="manifest" href="/manifest.json">
-    <meta name="msapplication-TileColor" content="#ffffff">
-    <meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
-    <meta name="theme-color" content="#ffffff">
+    <link
+      rel="apple-touch-icon"
+      sizes="57x57"
+      href="./icons/favicon/apple-icon-57x57.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="60x60"
+      href="./icons/favicon/apple-icon-60x60.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="72x72"
+      href="./icons/favicon/apple-icon-72x72.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="76x76"
+      href="./icons/favicon/apple-icon-76x76.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="114x114"
+      href="./icons/favicon/apple-icon-114x114.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="120x120"
+      href="./icons/favicon/apple-icon-120x120.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="144x144"
+      href="./icons/favicon/apple-icon-144x144.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="152x152"
+      href="./icons/favicon/apple-icon-152x152.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="./icons/favicon/apple-icon-180x180.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="./icons/favicon/android-icon-192x192.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./icons/favicon/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="96x96"
+      href="./icons/favicon/favicon-96x96.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="./icons/favicon/favicon-16x16.png"
+    />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="msapplication-TileColor" content="#ffffff" />
+    <meta name="msapplication-TileImage" content="/ms-icon-144x144.png" />
+    <meta name="theme-color" content="#ffffff" />
 
-    <link rel="stylesheet" href="css/style.min.css">
-</head>
-<body>
+    <link rel="stylesheet" href="css/style.min.css" />
+  </head>
+  <body>
     <aside class="sidepanel">
-        <a href="https://www.linkedin.com/in/valentyn-vovk-349047236/" target="_blank" class="sidepanel__link">
-            <i class="sidepanel__icon icon-linkedin"></i>
-        </a>
-        <a href="https://discordapp.com/users/579585472821723136" target="_blank" class="sidepanel__link">
-            <i class="sidepanel__icon icon-discord"></i>
-        </a>
-        <a href="https://t.me/akio_q" target="_blank" class="sidepanel__link">
-            <i class="sidepanel__icon icon-telegram"></i>
-        </a>
-        <a href="https://github.com/akio-q" target="_blank" class="sidepanel__link">
-            <i class="sidepanel__icon icon-github"></i>
-        </a>
-        <div class="sidepanel__divider"></div>
-        <div class="sidepanel__text">Social</div>
+      <a
+        href="https://www.linkedin.com/in/valentyn-vovk-349047236/"
+        target="_blank"
+        class="sidepanel__link"
+      >
+        <i class="sidepanel__icon icon-linkedin"></i>
+      </a>
+      <a
+        href="https://discordapp.com/users/579585472821723136"
+        target="_blank"
+        class="sidepanel__link"
+      >
+        <i class="sidepanel__icon icon-discord"></i>
+      </a>
+      <a href="https://t.me/akio_q" target="_blank" class="sidepanel__link">
+        <i class="sidepanel__icon icon-telegram"></i>
+      </a>
+      <a
+        href="https://github.com/akio-q"
+        target="_blank"
+        class="sidepanel__link"
+      >
+        <i class="sidepanel__icon icon-github"></i>
+      </a>
+      <div class="sidepanel__divider"></div>
+      <div class="sidepanel__text">Social</div>
     </aside>
 
     <div class="menu">
-        <div class="menu__block">
-            <div class="menu__close">
-                <img src="./icons/close.svg" alt="close">
-            </div>
-
-            <nav>
-                <ul class="menu__list">
-                    <li class="menu__link">
-                        <a href="#about">About me</a>
-                    </li>
-                    <li class="menu__link">
-                        <a href="#resume">My experience</a>
-                    </li>
-                    <li class="menu__link">
-                        <a href="#skills">My skills</a>
-                    </li>
-                    <li class="menu__link">
-                        <a href="#portfolio">My works</a>
-                    </li>
-                    <li class="menu__link">
-                        <a href="#price">Price-list</a>
-                    </li>
-                    <li class="menu__link">
-                        <a href="#contacts">Contacts</a>
-                    </li>
-                </ul>
-            </nav>
-            
-            <div class="menu__social">
-                <a href="https://www.linkedin.com/in/valentyn-vovk-349047236/" target="_blank">
-                    <i class="menu__icon icon-linkedin"></i>
-                </a>
-                <a href="https://discordapp.com/users/579585472821723136" target="_blank">
-                    <i class="menu__icon icon-discord"></i>
-                </a>
-                <a href="https://t.me/WolfVal" target="_blank">
-                    <i class="menu__icon icon-telegram"></i>
-                </a>
-                <a href="https://github.com/wolfval" target="_blank">
-                    <i class="menu__icon icon-github"></i>
-                </a>
-            </div>
+      <div class="menu__block">
+        <div class="menu__close">
+          <img src="./icons/close.svg" alt="close" />
         </div>
-        <div class="menu__overlay"></div>
+
+        <nav>
+          <ul class="menu__list">
+            <li class="menu__link">
+              <a href="#about">About me</a>
+            </li>
+            <li class="menu__link">
+              <a href="#resume">My experience</a>
+            </li>
+            <li class="menu__link">
+              <a href="#skills">My skills</a>
+            </li>
+            <li class="menu__link">
+              <a href="#portfolio">My works</a>
+            </li>
+            <li class="menu__link">
+              <a href="#price">Price-list</a>
+            </li>
+            <li class="menu__link">
+              <a href="#contacts">Contacts</a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="menu__social">
+          <a
+            href="https://www.linkedin.com/in/valentyn-vovk-349047236/"
+            target="_blank"
+          >
+            <i class="menu__icon icon-linkedin"></i>
+          </a>
+          <a
+            href="https://discordapp.com/users/579585472821723136"
+            target="_blank"
+          >
+            <i class="menu__icon icon-discord"></i>
+          </a>
+          <a href="https://t.me/WolfVal" target="_blank">
+            <i class="menu__icon icon-telegram"></i>
+          </a>
+          <a href="https://github.com/wolfval" target="_blank">
+            <i class="menu__icon icon-github"></i>
+          </a>
+        </div>
+      </div>
+      <div class="menu__overlay"></div>
     </div>
 
     <section id="up" class="promo">
-        <div class="hamburger">
-            <span></span>
-            <span class="long"></span>
-            <span></span>
+      <div class="hamburger">
+        <span></span>
+        <span class="long"></span>
+        <span></span>
+      </div>
+      <div class="container">
+        <div class="title title_fz16 promo__subtitle">
+          My name is Valentyn Vovk
         </div>
-        <div class="container">
-            <div class="title title_fz16 promo__subtitle">My name is Valentyn Vovk</div>
-            <h1 class="title title_fz48 promo__title">I’m a front-end developer from Ukraine</h1>
-            <div class="promo__btns">
-                <a href="#portfolio" class="btn promo__link">Portfolio</a>
-                <a href="#contacts" class="btn promo__link">Contacts</a>
-            </div>
+        <h1 class="title title_fz48 promo__title">
+          I’m a front-end developer from Ukraine
+        </h1>
+        <div class="promo__btns">
+          <a href="#portfolio" class="btn promo__link">Portfolio</a>
+          <a href="#contacts" class="btn promo__link">Contacts</a>
         </div>
+      </div>
     </section>
 
     <section id="about" class="about">
-        <div class="container">
-            <div class="about__wrapper">
-                <div class="about__photo">
-                    <img src="./img/main_photo.png" alt="photo">
-                </div>
-                <div class="about__descr">
-                    <h2 class="title title_fz16 about__title">About me</h2>
-                    <div class="title title_fz36 about__subtitle">My name is Valentyn</div>
-                    <div class="divider"></div>
-                    <p class="about__text">
-                        Hi! I am a Front-End Developer who loves building responsive, easy-to-use, and fast web applications. I combine my ongoing studies in Software Engineering with practical, hands-on experience, coding custom projects using modern web technologies. 
-                        <br><br>
-                        Whether I am working with a design or building a React application from scratch, my goal is always to write clean code and deliver a great user experience. I am always open to new opportunities, whether it's joining a great team or taking on freelance projects.
-                        <br><br>
-                        Outside of coding, I like sports, anime, books, video games and traveling. Nice to meet you!
-                    </p>
-                </div>
-                <div class="about__skills">
-                    <div class="about__skills-item">
-                        <div class="about__skills-icon">
-                            <img src="./icons/about_me/web_development.svg" alt="webdev">
-                        </div>
-                        <div>
-                            <div class="title title_fz14">Web-development</div>
-                            <div class="about__skills-text">
-                                I specialize in building custom, fully responsive websites and single-page applications. From translating Figma designs to writing clean logic in JavaScript and React, I focus on bringing ideas to life on the web.
-                            </div>
-                        </div>
-                    </div>
-                </div>
+      <div class="container">
+        <div class="about__wrapper">
+          <div class="about__photo">
+            <img src="./img/main_photo.png" alt="photo" />
+          </div>
+          <div class="about__descr">
+            <h2 class="title title_fz16 about__title">About me</h2>
+            <div class="title title_fz36 about__subtitle">
+              My name is Valentyn
             </div>
+            <div class="divider"></div>
+            <p class="about__text">
+              Hi! I am a Front-End Developer who loves building responsive,
+              easy-to-use, and fast web applications. I combine my ongoing
+              studies in Software Engineering with practical, hands-on
+              experience, coding custom projects using modern web technologies.
+              <br /><br />
+              Whether I am working with a design or building a React application
+              from scratch, my goal is always to write clean code and deliver a
+              great user experience. I am always open to new opportunities,
+              whether it's joining a great team or taking on freelance projects.
+              <br /><br />
+              Outside of coding, I like sports, anime, books, video games and
+              traveling. Nice to meet you!
+            </p>
+          </div>
+          <div class="about__skills">
+            <div class="about__skills-item">
+              <div class="about__skills-icon">
+                <img src="./icons/about_me/web_development.svg" alt="webdev" />
+              </div>
+              <div>
+                <div class="title title_fz14">Web-development</div>
+                <div class="about__skills-text">
+                  I specialize in building custom, fully responsive websites and
+                  single-page applications. From translating Figma designs to
+                  writing clean logic in JavaScript and React, I focus on
+                  bringing ideas to life on the web.
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
     </section>
 
     <section id="resume" class="resume">
-        <div class="container">
-            <h2 class="title title_fz16 title__section-title">Experience</h2>
-            <div class="title title_fz36 title__section-subtitle">My Journey & Skills</div>
-            <div class="divider"></div>
-
-            <div class="resume__wrapper">
-                <div class="resume__column">
-                    <h3 class="title title_fz20 resume__column-title">Education</h3>
-                    <ul>
-                        <li>
-                            <div class="resume__item">
-                                <div class="resume__item-head">
-                                    <div class="resume__item-icon">
-                                        <img src="./icons/experience/courses.svg" alt="course">
-                                    </div>
-                                    <h4 class="title title_fz14">Eleks</h4>
-                                    <div class="resume__item-sub-descr">Front-End Bootcamp</div>
-                                </div>
-                                <div class="resume__item-body">
-                                    Intensive professional training in web development. Built responsive applications and interactive UI components using HTML5, CSS3, Git, and modern JavaScript.
-                                </div>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="resume__item">
-                                <div class="resume__item-head">
-                                    <div class="resume__item-icon">
-                                        <img src="./icons/experience/courses.svg" alt="course">
-                                    </div>
-                                    <h4 class="title title_fz14">Udemy</h4>
-                                    <div class="resume__item-sub-descr">Advanced Web Development</div>
-                                </div>
-                                <div class="resume__item-body">
-                                    Comprehensive coursework in modern front-end development, focusing on core web fundamentals, the broader JavaScript ecosystem, and practical CMS integration.
-                                </div>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="resume__item">
-                                <div class="resume__item-head">
-                                    <div class="resume__item-icon">
-                                        <img src="./icons/experience/courses.svg" alt="course">
-                                    </div>
-                                    <h4 class="title title_fz14">Ivano-Frankivsk National Technical University of Oil and Gas</h4>
-                                    <div class="resume__item-sub-descr">Software Engineering (September 2025 – Present)</div>
-                                </div>
-                                <div class="resume__item-body">
-                                    Academic studies focused on core programming principles, logic, algorithms, and foundational IT knowledge to support practical web development skills.
-                                </div>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-                <div class="resume__column">
-                    <h3 class="title title_fz20 resume__column-title">Practical Experience</h3>
-                    <ul>
-                        <li>
-                            <div class="resume__item">
-                                <div class="resume__item-head">
-                                    <div class="resume__item-icon">
-                                        <img src="./icons/experience/developer.svg" alt="experience">
-                                    </div>
-                                    <h4 class="title title_fz14">Front-End Developer (Independent Projects)</h4>
-                                    <div class="resume__item-sub-descr">Self-Employed (2024 – Present)</div>
-                                </div>
-                                <div class="resume__item-body">
-                                    Designing and developing responsive web applications and custom user interfaces. Focused on building practical, real-world projects using modern front-end technologies.
-                                </div>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="resume__item">
-                                <div class="resume__item-head">
-                                    <div class="resume__item-icon">
-                                        <img src="./icons/experience/developer.svg" alt="experience"> 
-                                    </div>
-                                    <h4 class="title title_fz14">Data Entry Operator</h4>
-                                    <div class="resume__item-sub-descr">Dolyna Resource Center (2023 – 2025)</div>
-                                </div>
-                                <div class="resume__item-body">
-                                    Performed rapid and accurate data entry, text formatting, and document processing. Managed various office software applications and maintained high standards of data accuracy and attention to detail during a 2-year official tenure.
-                                </div>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-            </div>
+      <div class="container">
+        <h2 class="title title_fz16 title__section-title">Experience</h2>
+        <div class="title title_fz36 title__section-subtitle">
+          My Journey & Skills
         </div>
+        <div class="divider"></div>
+
+        <div class="resume__wrapper">
+          <div class="resume__column">
+            <h3 class="title title_fz20 resume__column-title">Education</h3>
+            <ul>
+              <li>
+                <div class="resume__item">
+                  <div class="resume__item-head">
+                    <div class="resume__item-icon">
+                      <img src="./icons/experience/courses.svg" alt="course" />
+                    </div>
+                    <h4 class="title title_fz14">Eleks</h4>
+                    <div class="resume__item-sub-descr">Front-End Bootcamp</div>
+                  </div>
+                  <div class="resume__item-body">
+                    Intensive professional training in web development. Built
+                    responsive applications and interactive UI components using
+                    HTML5, CSS3, Git, and modern JavaScript.
+                  </div>
+                </div>
+              </li>
+              <li>
+                <div class="resume__item">
+                  <div class="resume__item-head">
+                    <div class="resume__item-icon">
+                      <img src="./icons/experience/courses.svg" alt="course" />
+                    </div>
+                    <h4 class="title title_fz14">Udemy</h4>
+                    <div class="resume__item-sub-descr">
+                      Advanced Web Development
+                    </div>
+                  </div>
+                  <div class="resume__item-body">
+                    Comprehensive coursework in modern front-end development,
+                    focusing on core web fundamentals, the broader JavaScript
+                    ecosystem, and practical CMS integration.
+                  </div>
+                </div>
+              </li>
+              <li>
+                <div class="resume__item">
+                  <div class="resume__item-head">
+                    <div class="resume__item-icon">
+                      <img src="./icons/experience/courses.svg" alt="course" />
+                    </div>
+                    <h4 class="title title_fz14">
+                      Ivano-Frankivsk National Technical University of Oil and
+                      Gas
+                    </h4>
+                    <div class="resume__item-sub-descr">
+                      Software Engineering (September 2025 – Present)
+                    </div>
+                  </div>
+                  <div class="resume__item-body">
+                    Academic studies focused on core programming principles,
+                    logic, algorithms, and foundational IT knowledge to support
+                    practical web development skills.
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="resume__column">
+            <h3 class="title title_fz20 resume__column-title">
+              Practical Experience
+            </h3>
+            <ul>
+              <li>
+                <div class="resume__item">
+                  <div class="resume__item-head">
+                    <div class="resume__item-icon">
+                      <img
+                        src="./icons/experience/developer.svg"
+                        alt="experience"
+                      />
+                    </div>
+                    <h4 class="title title_fz14">
+                      Front-End Developer (Independent Projects)
+                    </h4>
+                    <div class="resume__item-sub-descr">
+                      Self-Employed (2024 – Present)
+                    </div>
+                  </div>
+                  <div class="resume__item-body">
+                    Designing and developing responsive web applications and
+                    custom user interfaces. Focused on building practical,
+                    real-world projects using modern front-end technologies.
+                  </div>
+                </div>
+              </li>
+              <li>
+                <div class="resume__item">
+                  <div class="resume__item-head">
+                    <div class="resume__item-icon">
+                      <img
+                        src="./icons/experience/developer.svg"
+                        alt="experience"
+                      />
+                    </div>
+                    <h4 class="title title_fz14">Data Entry Operator</h4>
+                    <div class="resume__item-sub-descr">
+                      Dolyna Resource Center (2023 – 2025)
+                    </div>
+                  </div>
+                  <div class="resume__item-body">
+                    Performed rapid and accurate data entry, text formatting,
+                    and document processing. Managed various office software
+                    applications and maintained high standards of data accuracy
+                    and attention to detail during a 2-year official tenure.
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section id="skills" class="skills">
-        <div class="container">
-            <div class="title title_fz16 title__section-title">Skills</div>
-            <div class="title title_fz36 title__section-subtitle">Tools and technologies I use</div>
-            <div class="divider"></div>
-
-            <div class="skills__wrapper">
-                <div class="skills__item">
-                    <div class="skills__item-img">
-                        <img src="./icons/skills/html5.svg" alt="skill_html">
-                    </div>
-                    <h3 class="title title_fz14">HTML5</h3>
-                    <p>Provides the semantic foundation of the website, ensuring a clean, accessible, and SEO-optimized structure for any web application.</p>
-                </div>
-                <div class="skills__item">
-                    <div class="skills__item-img">
-                        <img src="./icons/skills/css3.svg" alt="skill_css">
-                    </div>
-                    <h3 class="title title_fz14">CSS3</h3>
-                    <p>Allows me to create visually appealing, fully responsive layouts using modern CSS features like Flexbox and Grid. Mobile-first approach is my priority.</p>
-                </div>
-                <div class="skills__item">
-                    <div class="skills__item-img">
-                        <img src="./icons/skills/scss.svg" alt="skill_scss">
-                    </div>
-                    <h3 class="title title_fz14">SCSS / SASS</h3>
-                    <p>A CSS preprocessor that helps me write cleaner, modular, and more maintainable styles using variables, nesting, and mixins.</p>
-                </div>
-                <div class="skills__item">
-                    <div class="skills__item-img">
-                        <img src="./icons/skills/js.svg" alt="skill_js">
-                    </div>
-                    <h3 class="title title_fz14">JavaScript</h3>
-                    <p>The core logic of web applications. I use it to create interactive UI elements, manage DOM manipulation, and fetch data asynchronously.</p>
-                </div>
-                <div class="skills__item">
-                    <div class="skills__item-img">
-                        <img src="./icons/skills/react.svg" alt="skill_react">
-                    </div>
-                    <h3 class="title title_fz14">React</h3>
-                    <p>My primary library for building fast, component-based Single Page Applications (SPAs) with dynamic and reusable user interfaces.</p>
-                </div>
-                <div class="skills__item">
-                    <div class="skills__item-img">
-                        <img src="./icons/skills/redux.svg" alt="skill_redux">
-                    </div>
-                    <h3 class="title title_fz14">Redux</h3>
-                    <p>Essential for managing global state in complex React applications, ensuring predictable data flow and easier debugging.</p>
-                </div>
-                <div class="skills__item">
-                    <div class="skills__item-img">
-                        <img src="./icons/skills/nextjs.svg" alt="skill_nextjs">
-                    </div>
-                    <h3 class="title title_fz14">Next.js</h3>
-                    <p>A powerful React framework for building fast, SEO-friendly applications with server-side rendering (SSR) and static site generation (SSG).</p>
-                </div>
-                <div class="skills__item">
-                    <div class="skills__item-img">
-                        <img src="./icons/skills/firebase.svg" alt="skill_firebase">
-                    </div>
-                    <h3 class="title title_fz14">Firebase</h3>
-                    <p>Used for implementing backend services like secure user authentication and real-time database storage without managing servers.</p>
-                </div>
-                <div class="skills__item">
-                    <div class="skills__item-img">
-                        <img src="./icons/skills/wp.svg" alt="skill_wordpress">
-                    </div>
-                    <h3 class="title title_fz14">WordPress</h3>
-                    <p>A powerful CMS I use to build manageable and customizable websites for clients who need full control over their content.</p>
-                </div>
-                <div class="skills__item">
-                    <div class="skills__item-img">
-                        <img src="./icons/skills/bootstrap.svg" alt="skill_bootstrap">
-                    </div>
-                    <h3 class="title title_fz14">Bootstrap</h3>
-                    <p>A reliable component framework for rapidly prototyping and building mobile-first, grid-based responsive layouts.</p>
-                </div>
-                <div class="skills__item">
-                    <div class="skills__item-img">
-                        <img src="./icons/skills/bem.svg" alt="skill_bem">
-                    </div>
-                    <h3 class="title title_fz14">BEM</h3>
-                    <p>A strict naming convention I follow to keep my CSS code modular, scalable, and easy to maintain across different projects.</p>
-                </div>
-                <div class="skills__item">
-                    <div class="skills__item-img">
-                        <img src="./icons/skills/figma.svg" alt="skill_figma">
-                    </div>
-                    <h3 class="title title_fz14">Figma</h3>
-                    <p>I use Figma to inspect layouts and extract assets. I also use Figma to create clean web designs with UI Kits before jumping into the code.</p>
-                </div>
-            </div>
-
-            <div class="skills__ratings">
-                <div class="skills__ratings-item">
-                    <div class="title title_fz14 skills__ratings-title">HTML, CSS & JavaScript</div>
-                    <div class="skills__ratings-counter">85%</div>
-                    <div class="skills__ratings-line">
-                        <span style="width: 85%;"></span>
-                    </div>
-                </div>
-                <div class="skills__ratings-item">
-                    <div class="title title_fz14 skills__ratings-title">React & State Management</div>
-                    <div class="skills__ratings-counter">75%</div>
-                    <div class="skills__ratings-line">
-                        <span style="width: 75%;"></span>
-                    </div>
-                </div>
-                <div class="skills__ratings-item">
-                    <div class="title title_fz14 skills__ratings-title">API & Data Integration</div>
-                    <div class="skills__ratings-counter">80%</div>
-                    <div class="skills__ratings-line">
-                        <span style="width: 80%;"></span>
-                    </div>
-                </div>
-                <div class="skills__ratings-item">
-                    <div class="title title_fz14 skills__ratings-title">Responsive Web Design</div>
-                    <div class="skills__ratings-counter">90%</div>
-                    <div class="skills__ratings-line">
-                        <span style="width: 90%;"></span>
-                    </div>
-                </div>
-                <div class="skills__ratings-item">
-                    <div class="title title_fz14 skills__ratings-title">Figma & UI Prototyping</div>
-                    <div class="skills__ratings-counter">60%</div>
-                    <div class="skills__ratings-line">
-                        <span style="width: 60%;"></span>
-                    </div>
-                </div>
-                <div class="skills__ratings-item">
-                    <div class="title title_fz14 skills__ratings-title">Problem Solving & Logic</div>
-                    <div class="skills__ratings-counter">85%</div>
-                    <div class="skills__ratings-line">
-                        <span style="width: 85%;"></span>
-                    </div>
-                </div>
-            </div>
+      <div class="container">
+        <div class="title title_fz16 title__section-title">Skills</div>
+        <div class="title title_fz36 title__section-subtitle">
+          Tools and technologies I use
         </div>
+        <div class="divider"></div>
+
+        <div class="skills__wrapper">
+          <div class="skills__item">
+            <div class="skills__item-img">
+              <img src="./icons/skills/html5.svg" alt="skill_html" />
+            </div>
+            <h3 class="title title_fz14">HTML5</h3>
+            <p>
+              Provides the semantic foundation of the website, ensuring a clean,
+              accessible, and SEO-optimized structure for any web application.
+            </p>
+          </div>
+          <div class="skills__item">
+            <div class="skills__item-img">
+              <img src="./icons/skills/css3.svg" alt="skill_css" />
+            </div>
+            <h3 class="title title_fz14">CSS3</h3>
+            <p>
+              Allows me to create visually appealing, fully responsive layouts
+              using modern CSS features like Flexbox and Grid. Mobile-first
+              approach is my priority.
+            </p>
+          </div>
+          <div class="skills__item">
+            <div class="skills__item-img">
+              <img src="./icons/skills/scss.svg" alt="skill_scss" />
+            </div>
+            <h3 class="title title_fz14">SCSS / SASS</h3>
+            <p>
+              A CSS preprocessor that helps me write cleaner, modular, and more
+              maintainable styles using variables, nesting, and mixins.
+            </p>
+          </div>
+          <div class="skills__item">
+            <div class="skills__item-img">
+              <img src="./icons/skills/js.svg" alt="skill_js" />
+            </div>
+            <h3 class="title title_fz14">JavaScript</h3>
+            <p>
+              The core logic of web applications. I use it to create interactive
+              UI elements, manage DOM manipulation, and fetch data
+              asynchronously.
+            </p>
+          </div>
+          <div class="skills__item">
+            <div class="skills__item-img">
+              <img src="./icons/skills/react.svg" alt="skill_react" />
+            </div>
+            <h3 class="title title_fz14">React</h3>
+            <p>
+              My primary library for building fast, component-based Single Page
+              Applications (SPAs) with dynamic and reusable user interfaces.
+            </p>
+          </div>
+          <div class="skills__item">
+            <div class="skills__item-img">
+              <img src="./icons/skills/redux.svg" alt="skill_redux" />
+            </div>
+            <h3 class="title title_fz14">Redux</h3>
+            <p>
+              Essential for managing global state in complex React applications,
+              ensuring predictable data flow and easier debugging.
+            </p>
+          </div>
+          <div class="skills__item">
+            <div class="skills__item-img">
+              <img src="./icons/skills/nextjs.svg" alt="skill_nextjs" />
+            </div>
+            <h3 class="title title_fz14">Next.js</h3>
+            <p>
+              A powerful React framework for building fast, SEO-friendly
+              applications with server-side rendering (SSR) and static site
+              generation (SSG).
+            </p>
+          </div>
+          <div class="skills__item">
+            <div class="skills__item-img">
+              <img src="./icons/skills/firebase.svg" alt="skill_firebase" />
+            </div>
+            <h3 class="title title_fz14">Firebase</h3>
+            <p>
+              Used for implementing backend services like secure user
+              authentication and real-time database storage without managing
+              servers.
+            </p>
+          </div>
+          <div class="skills__item">
+            <div class="skills__item-img">
+              <img src="./icons/skills/wp.svg" alt="skill_wordpress" />
+            </div>
+            <h3 class="title title_fz14">WordPress</h3>
+            <p>
+              A powerful CMS I use to build manageable and customizable websites
+              for clients who need full control over their content.
+            </p>
+          </div>
+          <div class="skills__item">
+            <div class="skills__item-img">
+              <img src="./icons/skills/bootstrap.svg" alt="skill_bootstrap" />
+            </div>
+            <h3 class="title title_fz14">Bootstrap</h3>
+            <p>
+              A reliable component framework for rapidly prototyping and
+              building mobile-first, grid-based responsive layouts.
+            </p>
+          </div>
+          <div class="skills__item">
+            <div class="skills__item-img">
+              <img src="./icons/skills/bem.svg" alt="skill_bem" />
+            </div>
+            <h3 class="title title_fz14">BEM</h3>
+            <p>
+              A strict naming convention I follow to keep my CSS code modular,
+              scalable, and easy to maintain across different projects.
+            </p>
+          </div>
+          <div class="skills__item">
+            <div class="skills__item-img">
+              <img src="./icons/skills/figma.svg" alt="skill_figma" />
+            </div>
+            <h3 class="title title_fz14">Figma</h3>
+            <p>
+              I use Figma to inspect layouts and extract assets. I also use
+              Figma to create clean web designs with UI Kits before jumping into
+              the code.
+            </p>
+          </div>
+        </div>
+
+        <div class="skills__ratings">
+          <div class="skills__ratings-item">
+            <div class="title title_fz14 skills__ratings-title">
+              HTML, CSS & JavaScript
+            </div>
+            <div class="skills__ratings-counter">85%</div>
+            <div class="skills__ratings-line">
+              <span style="width: 85%"></span>
+            </div>
+          </div>
+          <div class="skills__ratings-item">
+            <div class="title title_fz14 skills__ratings-title">
+              React & State Management
+            </div>
+            <div class="skills__ratings-counter">75%</div>
+            <div class="skills__ratings-line">
+              <span style="width: 75%"></span>
+            </div>
+          </div>
+          <div class="skills__ratings-item">
+            <div class="title title_fz14 skills__ratings-title">
+              API & Data Integration
+            </div>
+            <div class="skills__ratings-counter">80%</div>
+            <div class="skills__ratings-line">
+              <span style="width: 80%"></span>
+            </div>
+          </div>
+          <div class="skills__ratings-item">
+            <div class="title title_fz14 skills__ratings-title">
+              Responsive Web Design
+            </div>
+            <div class="skills__ratings-counter">90%</div>
+            <div class="skills__ratings-line">
+              <span style="width: 90%"></span>
+            </div>
+          </div>
+          <div class="skills__ratings-item">
+            <div class="title title_fz14 skills__ratings-title">
+              Figma & UI Prototyping
+            </div>
+            <div class="skills__ratings-counter">60%</div>
+            <div class="skills__ratings-line">
+              <span style="width: 60%"></span>
+            </div>
+          </div>
+          <div class="skills__ratings-item">
+            <div class="title title_fz14 skills__ratings-title">
+              Problem Solving & Logic
+            </div>
+            <div class="skills__ratings-counter">85%</div>
+            <div class="skills__ratings-line">
+              <span style="width: 85%"></span>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section id="portfolio" class="portfolio">
-        <div class="container">
-            <div class="title title_fz16 title__section-title">Portfolio</div>
-            <div class="title title_fz36 title__section-subtitle">My projects</div>
-            <div class="divider"></div>
+      <div class="container">
+        <div class="title title_fz16 title__section-title">Portfolio</div>
+        <div class="title title_fz36 title__section-subtitle">My projects</div>
+        <div class="divider"></div>
 
-            <div class="portfolio__wrapper">
-                <a href="https://akio-q.github.io/uber/" target="_blank" class="portfolio__item">
-                    <img src="./img/works/uber.jpg" alt="uber">
-                </a>
-                <a href="https://pulseproject.netlify.app/" target="_blank" class="portfolio__item">
-                    <img src="./img/works/pulse.jpg" alt="pulse">
-                </a>
-                <a href="https://irvaswin.netlify.app/" target="_blank" class="portfolio__item">
-                    <img src="./img/works/irvas.png" alt="irvas-windows">
-                </a>
-                <a href="https://akio-q.github.io/react-todo/" target="_blank" class="portfolio__item">
-                    <img src="./img/works/react-todo.png" alt="react-todo">
-                </a>
-                <a href="https://akio-q.github.io/memory-game/" target="_blank" class="portfolio__item">
-                    <img src="./img/works/memory-game.png" alt="memory-game">
-                </a>
-                <a href="https://akioq-online-store.netlify.app/" target="_blank" class="portfolio__item">
-                    <img src="./img/works/online-store.png" alt="online-store">
-                </a>
-                <a href="https://anisurf.netlify.app/" target="_blank" class="portfolio__item">
-                    <img src="./img/works/anime-app.png" alt="anime-app">
-                </a>
-            </div>
+        <div class="portfolio__wrapper">
+          <a
+            href="https://akio-q.github.io/uber/"
+            target="_blank"
+            class="portfolio__item"
+          >
+            <img src="./img/works/uber.jpg" alt="uber" />
+          </a>
+          <a
+            href="https://pulseproject.netlify.app/"
+            target="_blank"
+            class="portfolio__item"
+          >
+            <img src="./img/works/pulse.jpg" alt="pulse" />
+          </a>
+          <a
+            href="https://irvaswin.netlify.app/"
+            target="_blank"
+            class="portfolio__item"
+          >
+            <img src="./img/works/irvas.png" alt="irvas-windows" />
+          </a>
+          <a
+            href="https://akio-q.github.io/react-todo/"
+            target="_blank"
+            class="portfolio__item"
+          >
+            <img src="./img/works/react-todo.png" alt="react-todo" />
+          </a>
+          <a
+            href="https://akio-q.github.io/memory-game/"
+            target="_blank"
+            class="portfolio__item"
+          >
+            <img src="./img/works/memory-game.png" alt="memory-game" />
+          </a>
+          <a
+            href="https://akioq-online-store.netlify.app/"
+            target="_blank"
+            class="portfolio__item"
+          >
+            <img src="./img/works/online-store.png" alt="online-store" />
+          </a>
+          <a
+            href="https://anisurf.netlify.app/"
+            target="_blank"
+            class="portfolio__item"
+          >
+            <img src="./img/works/anime-app.png" alt="anime-app" />
+          </a>
         </div>
+      </div>
     </section>
 
     <section id="price" class="price">
-        <div class="container">
-            <div class="title title_fz16 title__section-title">Pricing</div>
-            <div class="title title_fz36 title__section-subtitle">My Services</div>
-            <div class="divider"></div>
+      <div class="container">
+        <div class="title title_fz16 title__section-title">Pricing</div>
+        <div class="title title_fz36 title__section-subtitle">My Services</div>
+        <div class="divider"></div>
 
-            <div class="price__wrapper">
-                <div class="price__item">
-                    <div class="price__service">Landing Page</div>
-                    <div class="price__price">Custom quote</div>
-                    <div class="price__descr">A fast, responsive one-page website designed to present your product, service, or personal brand perfectly on all devices.</div>
-                </div>
-                
-                <div class="price__item">
-                    <div class="price__service">React Web Application</div>
-                    <div class="price__price">Custom quote</div>
-                    <div class="price__descr">Complex, interactive Single Page Applications (SPAs) built with React and Redux, including API integration and state management.</div>
-                </div>
-
-                <div class="price__item">
-                    <div class="price__service">WordPress Website</div>
-                    <div class="price__price">Custom quote</div>
-                    <div class="price__descr">A multi-page website built on a Content Management System (CMS), making it easy for you to edit text and add new content yourself.</div>
-                </div>
-
-                <div class="price__item">
-                    <div class="price__service">UI Design (Figma)</div>
-                    <div class="price__price">Custom quote</div>
-                    <div class="price__descr">Clean and modern user interface design assembled from UI Kits, creating a solid visual foundation before the coding begins.</div>
-                </div>
+        <div class="price__wrapper">
+          <div class="price__item">
+            <div class="price__service">Landing Page</div>
+            <div class="price__price">Custom quote</div>
+            <div class="price__descr">
+              A fast, responsive one-page website designed to present your
+              product, service, or personal brand perfectly on all devices.
             </div>
+          </div>
+
+          <div class="price__item">
+            <div class="price__service">React Web Application</div>
+            <div class="price__price">Custom quote</div>
+            <div class="price__descr">
+              Complex, interactive Single Page Applications (SPAs) built with
+              React and Redux, including API integration and state management.
+            </div>
+          </div>
+
+          <div class="price__item">
+            <div class="price__service">WordPress Website</div>
+            <div class="price__price">Custom quote</div>
+            <div class="price__descr">
+              A multi-page website built on a Content Management System (CMS),
+              making it easy for you to edit text and add new content yourself.
+            </div>
+          </div>
+
+          <div class="price__item">
+            <div class="price__service">UI Design (Figma)</div>
+            <div class="price__price">Custom quote</div>
+            <div class="price__descr">
+              Clean and modern user interface design assembled from UI Kits,
+              creating a solid visual foundation before the coding begins.
+            </div>
+          </div>
         </div>
+      </div>
     </section>
 
     <section id="contacts" class="contacts">
-        <div class="container">
-            <div class="contacts__wrapper">
-                <div class="contacts__photo">
-                    <img src="./img/contact_photo.png" alt="photo">
-                </div>
+      <div class="container">
+        <div class="contacts__wrapper">
+          <div class="contacts__photo">
+            <img src="./img/contact_photo.png" alt="photo" />
+          </div>
 
-                <div class="contacts__descr">
-                    <h2 class="title title_fz16 contacts__title">Contacts</h2>
-                    <div class="title title_fz36 contacts__subtitle">Contact me</div>
-                    <div class="divider"></div>
+          <div class="contacts__descr">
+            <h2 class="title title_fz16 contacts__title">Contacts</h2>
+            <div class="title title_fz36 contacts__subtitle">Contact me</div>
+            <div class="divider"></div>
 
-                    <div class="title title_fz14 contacts__text">In any way convenient for you:</div>
-                    <div class="contacts__social">
-                        <a href="https://t.me/akio_q" target="_blank" class="contacts__link">
-                            <i class="contacts__icon icon-telegram"></i>
-                        </a>
-                        <a href="https://discordapp.com/users/579585472821723136" target="_blank" class="contacts__link">
-                            <i class="contacts__icon icon-discord"></i>
-                        </a>
-                        <a href="https://www.linkedin.com/in/valentyn-vovk-349047236/" target="_blank" class="contacts__link">
-                            <i class="contacts__icon icon-linkedin"></i>
-                        </a>
-                    </div>
-
-                    <div class="title title_fz14 contacts__text">Or leave your details and I’ll write to you myself:</div>
-
-                    <form action="#" class="contacts__form">
-                        <div class="contacts__input">
-                            <input name="name" id="name" type="text">
-                            <label for="name">Your name</label>
-                        </div>
-                        <div class="contacts__input">
-                            <input name="email" id="email" type="email">
-                            <label for="email">Your email</label>
-                        </div>
-
-                        <div class="contacts__textarea">
-                            <textarea name="text" id="text"></textarea>
-                            <label for="text">Your message</label>
-                        </div>
-                        <div>
-                            <button class="contacts__btn btn">Send a message</button>
-                        </div>
-                    </form>
-                </div>                
+            <div class="title title_fz14 contacts__text">
+              In any way convenient for you:
             </div>
+            <div class="contacts__social">
+              <a
+                href="https://t.me/akio_q"
+                target="_blank"
+                class="contacts__link"
+              >
+                <i class="contacts__icon icon-telegram"></i>
+              </a>
+              <a
+                href="https://discordapp.com/users/579585472821723136"
+                target="_blank"
+                class="contacts__link"
+              >
+                <i class="contacts__icon icon-discord"></i>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/valentyn-vovk-349047236/"
+                target="_blank"
+                class="contacts__link"
+              >
+                <i class="contacts__icon icon-linkedin"></i>
+              </a>
+            </div>
+
+            <div class="title title_fz14 contacts__text">
+              Or leave your details and I’ll write to you myself:
+            </div>
+
+            <form action="#" class="contacts__form">
+              <div class="contacts__input">
+                <input name="name" id="name" type="text" />
+                <label for="name">Your name</label>
+              </div>
+              <div class="contacts__input">
+                <input name="email" id="email" type="email" />
+                <label for="email">Your email</label>
+              </div>
+
+              <div class="contacts__textarea">
+                <textarea name="text" id="text"></textarea>
+                <label for="text">Your message</label>
+              </div>
+              <div>
+                <button class="contacts__btn btn">Send a message</button>
+              </div>
+            </form>
+          </div>
         </div>
+      </div>
     </section>
 
     <footer class="footer">
-        <a href="#" class="footer__link">2022<script>new Date().getFullYear()>2022&&document.write("-"+new Date().getFullYear());</script>, © Vovk Valentyn </a>
+      <a href="#" class="footer__link"
+        >2022
+        <script>
+          new Date().getFullYear() > 2022 &&
+            document.write("-" + new Date().getFullYear());
+        </script>
+        , © Vovk Valentyn
+      </a>
     </footer>
 
     <a href="#up" class="pageup">
-        <img src="./icons/icon-up.svg" alt="up">
+      <img src="./icons/icon-up.svg" alt="up" />
     </a>
 
     <script src="https://code.jquery.com/jquery-1.11.0.min.js"></script>
     <script src="https://code.jquery.com/jquery-migrate-1.2.1.min.js"></script>
     <script src="js/script.js"></script>
-</body>
+  </body>
 </html>
