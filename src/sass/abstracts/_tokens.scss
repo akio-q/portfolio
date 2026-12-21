@@ -1,0 +1,115 @@
+// -----------------------------------------------------------------------------
+// Design tokens
+// Color themes are exposed as CSS custom properties so the theme can be switched
+// at runtime (data-theme on <html>) without recompiling CSS.
+// -----------------------------------------------------------------------------
+
+// Breakpoints (Sass-only, used by the mq mixins)
+$bp-sm: 480px;
+$bp-md: 768px;
+$bp-lg: 960px;
+$bp-xl: 1120px;
+
+// Shared non-color tokens
+:root {
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+    monospace;
+
+  --container: 1160px;
+  --header-height: 72px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --speed: 0.25s;
+
+  --section-padding: clamp(4.5rem, 9vw, 7.5rem);
+}
+
+@mixin theme-dark {
+  color-scheme: dark;
+
+  --bg: #0b0c0f;
+  --bg-elevated: #101217;
+  --surface: #13151a;
+  --surface-2: #1a1d24;
+  --border: #262a34;
+  --border-strong: #3a4050;
+  --text: #eef0f4;
+  --text-soft: #c7ccd6;
+  --muted: #9aa2b1;
+
+  --accent: #98a6ff;
+  --accent-strong: #b6c0ff;
+  --accent-soft: rgba(152, 166, 255, 0.1);
+  --accent-border: rgba(152, 166, 255, 0.34);
+  --on-accent: #0b0c0f;
+
+  --header-bg: rgba(11, 12, 15, 0.82);
+  --grid-dot: rgba(255, 255, 255, 0.09);
+  --glow: rgba(152, 166, 255, 0.14);
+  --scrim: rgba(5, 6, 9, 0.72);
+
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03),
+    0 22px 48px -28px rgba(0, 0, 0, 0.7);
+  --shadow-float: 0 24px 60px -24px rgba(0, 0, 0, 0.65);
+
+  --selection-bg: rgba(152, 166, 255, 0.32);
+  --selection-text: #ffffff;
+}
+
+@mixin theme-light {
+  color-scheme: light;
+
+  --bg: #f7f6f2;
+  --bg-elevated: #f0eee7;
+  --surface: #ffffff;
+  --surface-2: #f0eee7;
+  --border: #ded9cd;
+  --border-strong: #c5bfb0;
+  --text: #14161a;
+  --text-soft: #343943;
+  --muted: #5a606d;
+
+  --accent: #3b4fd8;
+  --accent-strong: #2c3dbb;
+  --accent-soft: rgba(59, 79, 216, 0.08);
+  --accent-border: rgba(59, 79, 216, 0.3);
+  --on-accent: #ffffff;
+
+  --header-bg: rgba(247, 246, 242, 0.86);
+  --grid-dot: rgba(20, 22, 26, 0.13);
+  --glow: rgba(59, 79, 216, 0.09);
+  --scrim: rgba(20, 22, 26, 0.5);
+
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    0 20px 44px -30px rgba(20, 22, 26, 0.28);
+  --shadow-float: 0 24px 60px -28px rgba(20, 22, 26, 0.35);
+
+  --selection-bg: rgba(59, 79, 216, 0.18);
+  --selection-text: #14161a;
+}
+
+// Dark is the base theme; light is applied via data-theme or OS preference
+// (when JavaScript has not set data-theme yet).
+:root {
+  @include theme-dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    @include theme-light;
+  }
+}
+
+:root[data-theme="light"] {
+  @include theme-light;
+}
+
+:root[data-theme="dark"] {
+  @include theme-dark;
+}

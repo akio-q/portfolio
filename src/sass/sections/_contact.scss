@@ -1,0 +1,104 @@
+@use "../abstracts/tokens" as *;
+@use "../abstracts/mixins" as *;
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 1.25rem;
+  align-items: start;
+  margin-top: clamp(2rem, 4vw, 3rem);
+
+  @include mq($bp-lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.contact-card {
+  display: grid;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 3vw, 2rem);
+  min-width: 0;
+}
+
+.contact-card__lead {
+  max-width: 42ch;
+  color: var(--text-soft);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.contact-email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-2);
+}
+
+.contact-email__label {
+  @include mono-label;
+
+  width: 100%;
+  color: var(--muted);
+}
+
+.contact-email__link {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+  transition: color 0.2s var(--ease);
+  @include focus-ring;
+
+  &:hover {
+    color: var(--accent);
+  }
+}
+
+.contact-email .btn {
+  margin-left: auto;
+
+  @include mq($bp-sm) {
+    margin-left: 0;
+  }
+}
+
+.contact-meta {
+  display: grid;
+  gap: 0.9rem;
+
+  a {
+    transition: color 0.2s var(--ease);
+  }
+}
+
+.contact-meta__row {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: baseline;
+
+  dt {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  dd {
+    color: var(--text-soft);
+    font-size: 0.92rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+}
+
+.contact-card .social-list {
+  margin-top: 0;
+}

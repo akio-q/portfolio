@@ -1,72 +1,121 @@
-const gulp        = require('gulp');
-const browserSync = require('browser-sync');
-const sass = require('gulp-sass')(require('sass'));
-const cleanCSS = require('gulp-clean-css');
-const autoprefixer = require('gulp-autoprefixer');
+const gulp = require("gulp");
+const browserSync = require("browser-sync").create();
+const sass = require("gulp-sass")(require("sass"));
+const cleanCSS = require("gulp-clean-css");
+const autoprefixer = require("gulp-autoprefixer");
 const rename = require("gulp-rename");
-const imagemin = require('gulp-imagemin');
-const htmlmin = require('gulp-htmlmin');
+const imagemin = require("gulp-imagemin");
+const htmlmin = require("gulp-htmlmin");
 
-gulp.task('server', function() {
+const paths = {
+  html: "src/*.html",
+  sassEntry: "src/sass/style.scss",
+  sass: "src/sass/**/*.+(scss|sass)",
+  js: "src/js/**/*.js",
+  fonts: "src/fonts/**/*",
+  icons: "src/icons/**/*",
+  images: "src/img/**/*",
+  assets: "src/assets/**/*",
+  dist: "dist",
+};
 
-    browserSync({
-        server: {
-            baseDir: "dist"
-        }
-    });
+function server(done) {
+  browserSync.init({
+    server: { baseDir: paths.dist },
+    notify: false,
+    open: false,
+  });
+  done();
+}
 
-    gulp.watch("src/*.html").on('change', browserSync.reload);
-});
+function html() {
+  return gulp
+    .src(paths.html)
+    .pipe(htmlmin({ collapseWhitespace: true, conservativeCollapse: true }))
+    .pipe(gulp.dest(paths.dist))
+    .pipe(browserSync.stream());
+}
 
-gulp.task('styles', function() {
-    return gulp.src("src/sass/**/*.+(scss|sass)")
-        .pipe(sass({outputStyle: 'compressed'}).on('error', sass.logError))
-        .pipe(rename({suffix: '.min', prefix: ''}))
-        .pipe(autoprefixer())
-        .pipe(cleanCSS({compatibility: 'ie8'}))
-        .pipe(gulp.dest("dist/css"))
-        .pipe(browserSync.stream());
-});
+function styles() {
+  return gulp
+    .src(paths.sassEntry)
+    .pipe(sass({ outputStyle: "compressed" }).on("error", sass.logError))
+    .pipe(rename({ suffix: ".min" }))
+    .pipe(autoprefixer())
+    .pipe(cleanCSS())
+    .pipe(gulp.dest("dist/css"))
+    .pipe(browserSync.stream());
+}
 
-gulp.task('watch', function() {
-    gulp.watch("src/sass/**/*.+(scss|sass|css)", gulp.parallel('styles'));
-    gulp.watch("src/*.html").on('change', gulp.parallel('html'));
-    gulp.watch("src/js/**/*.js").on('change', gulp.parallel('scripts'));
-    gulp.watch("src/fonts/**/*").on('all', gulp.parallel('fonts'));
-    gulp.watch("src/icons/**/*").on('all', gulp.parallel('icons'));
-    gulp.watch("src/img/**/*").on('all', gulp.parallel('images'));
-});
+function scripts() {
+  return gulp
+    .src(paths.js)
+    .pipe(gulp.dest("dist/js"))
+    .pipe(browserSync.stream());
+}
 
-gulp.task('html', function () {
-    return gulp.src("src/*.html")
-        .pipe(htmlmin({ collapseWhitespace: true }))
-        .pipe(gulp.dest("dist/"));
-});
+function fonts() {
+  return gulp
+    .src(paths.fonts)
+    .pipe(gulp.dest("dist/fonts"))
+    .pipe(browserSync.stream());
+}
 
-gulp.task('scripts', function () {
-    return gulp.src("src/js/**/*.js")
-        .pipe(gulp.dest("dist/js"))
-        .pipe(browserSync.stream());
-});
+function icons() {
+  return gulp
+    .src(paths.icons)
+    .pipe(gulp.dest("dist/icons"))
+    .pipe(browserSync.stream());
+}
 
-gulp.task('fonts', function () {
-    return gulp.src("src/fonts/**/*")
-        .pipe(gulp.dest("dist/fonts"))
-        .pipe(browserSync.stream());
-});
+function images() {
+  return gulp
+    .src(paths.images)
+    .pipe(imagemin())
+    .pipe(gulp.dest("dist/img"))
+    .pipe(browserSync.stream());
+}
 
-gulp.task('icons', function () {
-    return gulp.src("src/icons/**/*")
-        .pipe(gulp.dest("dist/icons"))
-        .pipe(browserSync.stream());
-});
+function assets() {
+  return gulp
+    .src(paths.assets)
+    .pipe(gulp.dest("dist/assets"))
+    .pipe(browserSync.stream());
+}
 
-gulp.task('images', function () {
-    return gulp.src("src/img/**/*")
-        .pipe(imagemin())
-        .pipe(gulp.dest("dist/img"))
-        .pipe(browserSync.stream());
-});
+function watch() {
+  gulp.watch(paths.html, html);
+  gulp.watch(paths.sass, styles);
+  gulp.watch(paths.js, scripts);
+  gulp.watch(paths.fonts, fonts);
+  gulp.watch(paths.icons, icons);
+  gulp.watch(paths.images, images);
+  gulp.watch(paths.assets, assets);
+}
 
-gulp.task('default', gulp.parallel('watch', 'server', 'styles', 'scripts', 'fonts', 'icons', 'html', 'images'));
-gulp.task('build', gulp.parallel('styles', 'scripts', 'fonts', 'icons', 'html', 'images'));
+const build = gulp.parallel(
+  styles,
+  scripts,
+  fonts,
+  icons,
+  images,
+  assets,
+  html
+);
+
+const dev = gulp.series(
+  gulp.parallel(styles, scripts, fonts, icons, images, assets, html),
+  gulp.parallel(watch, server)
+);
+
+exports.server = server;
+exports.html = html;
+exports.styles = styles;
+exports.scripts = scripts;
+exports.fonts = fonts;
+exports.icons = icons;
+exports.images = images;
+exports.assets = assets;
+exports.watch = watch;
+exports.build = build;
+exports.default = dev;

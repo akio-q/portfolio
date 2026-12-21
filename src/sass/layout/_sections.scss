@@ -1,0 +1,32 @@
+@use "../abstracts/tokens" as *;
+@use "../abstracts/mixins" as *;
+
+.section {
+  position: relative;
+  padding-block: var(--section-padding);
+  scroll-margin-top: var(--header-height);
+}
+
+.section--alt {
+  background-color: var(--bg-elevated);
+  border-block: 1px solid var(--border);
+}
+
+.section__header {
+  max-width: 46rem;
+  margin-bottom: clamp(2.25rem, 5vw, 3.75rem);
+}
+
+.section__title {
+  margin-top: 0.9rem;
+  font-size: clamp(1.9rem, 3.8vw, 2.9rem);
+  letter-spacing: -0.03em;
+}
+
+.section__lead {
+  max-width: 44rem;
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}

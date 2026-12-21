@@ -1,0 +1,35 @@
+@use "../abstracts/tokens" as *;
+@use "../abstracts/mixins" as *;
+
+.site-footer {
+  padding-block: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.footer__copy {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.footer__top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-soft);
+  transition: color 0.2s var(--ease);
+  @include focus-ring;
+
+  &:hover {
+    color: var(--accent);
+  }
+}

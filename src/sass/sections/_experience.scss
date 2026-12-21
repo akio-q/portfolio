@@ -1,0 +1,14 @@
+@use "../abstracts/tokens" as *;
+@use "../abstracts/mixins" as *;
+
+.experience__grid {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+}
+
+.experience__note {
+  margin-top: 1.25rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.65;
+}

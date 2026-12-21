@@ -1,45 +1,35 @@
-@import "libs/bootstrap-reboot.min";
-@import "./libs/fonts";
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&display=swap");
+// -----------------------------------------------------------------------------
+// Main stylesheet entry — compiled by gulp-sass into dist/css/style.min.css
+// -----------------------------------------------------------------------------
 
-@import "./base/variables";
-@import "./base/mixins";
+// Abstracts
+@use "./abstracts/tokens";
+@use "./abstracts/mixins";
 
-* {
-  font-family: "Poppins", sans-serif;
-  margin: 0;
-  padding: 0;
-}
+// Base
+@use "./base/reset";
+@use "./base/typography";
+@use "./base/utilities";
 
-.container {
-  width: 1140px;
-  margin: 0 auto;
-}
+// Components
+@use "./components/buttons";
+@use "./components/tags";
+@use "./components/cards";
+@use "./components/timeline";
+@use "./components/form";
+@use "./components/modal";
+@use "./components/toast";
 
-.divider {
-  width: 60px;
-  height: 3px;
-  margin: 25px auto 0 auto;
-  background-color: $main-color;
-}
+// Layout
+@use "./layout/header";
+@use "./layout/sections";
+@use "./layout/footer";
 
-ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-@import "./blocks/promo";
-@import "./blocks/title";
-@import "./blocks/button";
-@import "./blocks/sidepanel";
-@import "./blocks/menu";
-@import "./blocks/about";
-@import "./blocks/resume";
-@import "./blocks/skills";
-@import "./blocks/portfolio";
-@import "./blocks/price";
-@import "./blocks/contacts";
-@import "./blocks/footer";
-@import "./blocks/pageup";
-@import "./blocks/media";
+// Sections
+@use "./sections/hero";
+@use "./sections/about";
+@use "./sections/skills";
+@use "./sections/projects";
+@use "./sections/experience";
+@use "./sections/services";
+@use "./sections/contact";

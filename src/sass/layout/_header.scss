@@ -1,0 +1,278 @@
+@use "../abstracts/tokens" as *;
+@use "../abstracts/mixins" as *;
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background-color: var(--header-bg);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: var(--header-height);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex: none;
+  @include focus-ring;
+
+  &:hover .brand__mark {
+    border-color: var(--accent);
+  }
+}
+
+.brand__mark {
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border: 1px solid var(--accent-border);
+  border-radius: 9px;
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  transition: border-color 0.2s var(--ease);
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.brand__name {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.brand__role {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.nav {
+  @include mq($bp-lg) {
+    display: none;
+  }
+}
+
+.nav__list {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+  list-style: none;
+}
+
+.nav__link {
+  position: relative;
+  display: inline-block;
+  padding: 0.5rem 0.7rem;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 0.87rem;
+  font-weight: 500;
+  transition: color 0.2s var(--ease);
+  @include focus-ring;
+
+  &:hover {
+    color: var(--text);
+  }
+
+  &.is-active {
+    color: var(--text);
+
+    &::after {
+      content: "";
+      position: absolute;
+      right: 0.7rem;
+      bottom: 0.15rem;
+      left: 0.7rem;
+      height: 2px;
+      border-radius: 2px;
+      background-color: var(--accent);
+    }
+  }
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.theme-toggle {
+  .icon-sun {
+    display: none;
+  }
+
+  .icon-moon {
+    display: block;
+  }
+}
+
+:root[data-theme="dark"] .theme-toggle {
+  .icon-sun {
+    display: block;
+  }
+
+  .icon-moon {
+    display: none;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .theme-toggle {
+    .icon-sun {
+      display: block;
+    }
+
+    .icon-moon {
+      display: none;
+    }
+  }
+}
+
+.nav-toggle {
+  display: none;
+
+  @include mq($bp-lg) {
+    display: inline-grid;
+  }
+
+  .icon-close {
+    display: none;
+  }
+
+  &[aria-expanded="true"] {
+    .icon-menu {
+      display: none;
+    }
+
+    .icon-close {
+      display: block;
+    }
+  }
+}
+
+// Mobile navigation drawer
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  visibility: hidden;
+  pointer-events: none;
+
+  &.is-open {
+    visibility: visible;
+    pointer-events: auto;
+  }
+}
+
+.drawer__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: var(--scrim);
+  opacity: 0;
+  transition: opacity 0.25s var(--ease);
+
+  .drawer.is-open & {
+    opacity: 1;
+  }
+}
+
+.drawer__panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: min(21rem, 88vw);
+  padding: 1.25rem 1.25rem 1.75rem;
+  overflow-y: auto;
+  background-color: var(--surface);
+  border-left: 1px solid var(--border);
+  box-shadow: var(--shadow-float);
+  transform: translateX(100%);
+  transition: transform 0.3s var(--ease);
+
+  .drawer.is-open & {
+    transform: none;
+  }
+}
+
+.drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.drawer__title {
+  @include mono-label;
+
+  color: var(--muted);
+}
+
+.drawer__list {
+  display: grid;
+  gap: 0.1rem;
+  list-style: none;
+}
+
+.drawer__link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0.15rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  transition: color 0.2s var(--ease);
+  @include focus-ring;
+
+  &:hover {
+    color: var(--accent);
+  }
+}
+
+.drawer__num {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.drawer__footer {
+  display: grid;
+  gap: 1rem;
+  margin-top: auto;
+}
+
+.drawer__socials {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+}

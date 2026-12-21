@@ -1,0 +1,73 @@
+@use "../abstracts/tokens" as *;
+@use "../abstracts/mixins" as *;
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+
+  @include mq($bp-lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: clamp(1.4rem, 2.6vw, 1.8rem);
+  transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
+
+  &:hover {
+    border-color: var(--accent-border);
+    transform: translateY(-3px);
+  }
+}
+
+.service-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.service-card__index {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+}
+
+.service-card__quote {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.service-card__title {
+  font-size: 1.22rem;
+  letter-spacing: -0.02em;
+}
+
+.service-card__sub {
+  display: block;
+  margin-top: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--text-soft);
+}
+
+.service-card p {
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.service-card .text-link {
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
