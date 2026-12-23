@@ -3,20 +3,20 @@
 .toast {
   position: fixed;
   left: 50%;
-  bottom: 1.5rem;
+  bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
   z-index: 120;
   max-width: calc(100vw - 2rem);
-  padding: 0.7rem 1.05rem;
-  border-radius: 999px;
+  padding: 0.65rem 0.95rem;
+  border-radius: var(--radius-control);
   background-color: var(--text);
   color: var(--bg);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.84rem;
+  font-weight: 500;
   box-shadow: var(--shadow-float);
   opacity: 0;
   pointer-events: none;
-  transform: translate(-50%, 12px);
-  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+  transform: translate(-50%, 10px);
+  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
 
   &.is-visible {
     opacity: 1;

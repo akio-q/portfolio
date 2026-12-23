@@ -2,31 +2,70 @@
 @use "../abstracts/mixins" as *;
 
 .section {
-  position: relative;
   padding-block: var(--section-padding);
-  scroll-margin-top: var(--header-height);
 }
 
-.section--alt {
-  background-color: var(--bg-elevated);
-  border-block: 1px solid var(--border);
+// Contact + Footer share the final viewport below the sticky header.
+.site-end {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--header-height) - 1px);
+  min-height: calc(100svh - var(--header-height) - 1px);
 }
 
-.section__header {
-  max-width: 46rem;
-  margin-bottom: clamp(2.25rem, 5vw, 3.75rem);
+// Anchor targets sit flush under the sticky header + its 1px hairline.
+#main,
+#top {
+  scroll-margin-top: 1px;
 }
 
-.section__title {
-  margin-top: 0.9rem;
-  font-size: clamp(1.9rem, 3.8vw, 2.9rem);
-  letter-spacing: -0.03em;
+.section--band {
+  background-color: var(--panel);
 }
 
-.section__lead {
-  max-width: 44rem;
-  margin-top: 1rem;
+// About: Panel band separated from the Hero by a crisp top hairline.
+.section--about {
+  padding-top: clamp(2.5rem, 4vw, 3.25rem);
+  border-top: 1px solid var(--hairline);
+}
+
+// Signature full-bleed Pine surface band (Services)
+.section--pine {
+  --text: var(--pine-text);
+  --muted: var(--pine-muted);
+  --accent: var(--pine-accent);
+  --accent-strong: var(--pine-accent-strong);
+  --hairline: var(--pine-hairline);
+  --control-border: var(--pine-control-border);
+  background-color: var(--pine-bg);
+  color: var(--text);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-bottom: clamp(2rem, 4vw, 2.75rem);
+}
+
+.section-head__intro {
+  min-width: 0;
+  max-width: 40rem;
+}
+
+.section-heading {
+  color: var(--text);
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.08;
+}
+
+.section-lede {
+  max-width: 46ch;
+  margin-top: 0.65rem;
   color: var(--muted);
   font-size: 1rem;
-  line-height: 1.7;
+  line-height: 1.65;
 }

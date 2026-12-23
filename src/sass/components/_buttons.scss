@@ -6,18 +6,18 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.8rem 1.2rem;
+  min-height: 2.75rem;
+  padding: 0.7rem 1.15rem;
   border: 1px solid transparent;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   font-family: var(--font-sans);
   font-size: 0.9rem;
   font-weight: 600;
   line-height: 1.15;
-  letter-spacing: -0.005em;
   white-space: nowrap;
   cursor: pointer;
   transition: background-color 0.2s var(--ease), color 0.2s var(--ease),
-    border-color 0.2s var(--ease), transform 0.2s var(--ease);
+    border-color 0.2s var(--ease);
   @include focus-ring;
 
   svg {
@@ -26,8 +26,13 @@
     height: 1rem;
   }
 
-  &:active {
+  &:not(:disabled):active {
     transform: translateY(1px);
+  }
+
+  &:disabled {
+    cursor: progress;
+    opacity: 0.72;
   }
 }
 
@@ -35,53 +40,47 @@
   background-color: var(--accent);
   color: var(--on-accent);
 
-  &:hover {
+  &:not(:disabled):hover {
     background-color: var(--accent-strong);
   }
 }
 
-.btn--secondary {
-  border-color: var(--border-strong);
+.btn--ghost {
+  border-color: var(--control-border);
   background-color: transparent;
   color: var(--text);
 
-  &:hover {
+  &:not(:disabled):hover {
     border-color: var(--accent);
+    background-color: var(--accent-soft);
     color: var(--accent);
   }
-}
 
-.btn--ghost {
-  border-color: var(--border);
-  background-color: var(--surface-2);
-  color: var(--text-soft);
-
-  &:hover {
-    border-color: var(--border-strong);
-    color: var(--text);
+  &[aria-pressed="true"]:not(:disabled):hover {
+    color: var(--accent-strong);
   }
 }
 
 .btn--small {
-  padding: 0.55rem 0.8rem;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.7rem;
   font-size: 0.8rem;
-  border-radius: 8px;
 
   svg {
-    width: 0.85rem;
-    height: 0.85rem;
+    width: 0.9rem;
+    height: 0.9rem;
   }
 }
 
 .icon-btn {
   display: inline-grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border: 1px solid var(--border);
-  border-radius: 10px;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-control);
   background-color: transparent;
-  color: var(--text-soft);
+  color: var(--text);
   transition: color 0.2s var(--ease), border-color 0.2s var(--ease),
     background-color 0.2s var(--ease);
   @include focus-ring;
@@ -91,33 +90,69 @@
     height: 1.1rem;
   }
 
-  &:hover {
-    border-color: var(--accent-border);
+  &:not(:disabled):hover {
+    border-color: var(--accent);
     background-color: var(--accent-soft);
     color: var(--accent);
+  }
+
+  &:disabled {
+    border-color: var(--hairline);
+    color: var(--muted);
+    opacity: 0.5;
+    cursor: default;
   }
 }
 
 .text-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  width: fit-content;
-  font-size: 0.88rem;
-  font-weight: 600;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  padding-block: 0.2rem;
   color: var(--accent);
-  transition: color 0.2s var(--ease), gap 0.2s var(--ease);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.24em;
+  transition: color 0.2s var(--ease);
   @include focus-ring;
 
-  span[aria-hidden="true"] {
-    transition: transform 0.2s var(--ease);
+  svg {
+    flex: none;
+    width: 0.9rem;
+    height: 0.9rem;
   }
 
   &:hover {
     color: var(--accent-strong);
+  }
+}
 
-    span[aria-hidden="true"] {
-      transform: translateX(3px);
-    }
+.social-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  list-style: none;
+}
+
+.social-link {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--muted);
+  transition: color 0.2s var(--ease);
+  @include focus-ring;
+
+  svg {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  &:hover {
+    color: var(--accent);
   }
 }

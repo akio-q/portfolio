@@ -4,70 +4,70 @@
 .services-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  margin-top: clamp(2rem, 4vw, 3rem);
+  gap: clamp(1.5rem, 3.5vw, 3rem);
 
-  @include mq($bp-lg) {
+  @include mq($bp-md) {
     grid-template-columns: 1fr;
+    gap: 1.75rem;
   }
 }
 
-.service-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-  padding: clamp(1.4rem, 2.6vw, 1.8rem);
-  transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
+.service {
+  position: relative;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--hairline);
 
-  &:hover {
-    border-color: var(--accent-border);
-    transform: translateY(-3px);
+  &::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 2.5rem;
+    height: 2px;
+    background-color: var(--accent);
   }
 }
 
-.service-card__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.service-card__index {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+.service__icon {
+  display: block;
+  width: 1.85rem;
+  height: 1.85rem;
+  margin-bottom: 1.1rem;
   color: var(--accent);
 }
 
-.service-card__quote {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+.service__title {
+  color: var(--text);
+  font-size: 1.28rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.service__sub {
+  margin-top: 0.55rem;
+  color: var(--accent);
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.service__text {
+  max-width: 44ch;
+  margin-top: 0.65rem;
   color: var(--muted);
-}
-
-.service-card__title {
-  font-size: 1.22rem;
-  letter-spacing: -0.02em;
-}
-
-.service-card__sub {
-  display: block;
-  margin-top: 0.3rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  color: var(--text-soft);
-}
-
-.service-card p {
-  color: var(--muted);
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   line-height: 1.7;
 }
 
-.service-card .text-link {
-  margin-top: auto;
-  padding-top: 0.5rem;
+.services__cta {
+  margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+.services__cta-link {
+  color: var(--accent);
+  font-weight: 500;
+
+  &:hover {
+    color: var(--accent-strong);
+  }
 }

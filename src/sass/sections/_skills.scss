@@ -1,68 +1,67 @@
 @use "../abstracts/tokens" as *;
 @use "../abstracts/mixins" as *;
 
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 1rem;
+.skills__head {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-bottom: clamp(2.25rem, 4.5vw, 3.25rem);
 
-  @include mq($bp-xl) {
+  &::before,
+  &::after {
+    content: "";
+    flex: 1 1 0;
+    height: 1px;
+    background-color: var(--hairline);
+  }
+}
+
+.skills__title {
+  flex: none;
+  text-align: center;
+}
+
+.skills-groups {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.75rem, 3vw, 2.5rem);
+
+  @include mq($bp-lg) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   @include mq(600px) {
     grid-template-columns: 1fr;
+    gap: 1.5rem;
   }
 }
 
-.skill-card {
-  grid-column: span 4;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  padding: clamp(1.25rem, 2.2vw, 1.6rem);
+.skill-group {
   min-width: 0;
-
-  @include mq($bp-xl) {
-    grid-column: auto;
-  }
+  padding-top: 1.05rem;
+  border-top: 1px solid var(--hairline);
 }
 
-.skill-card--wide {
-  grid-column: span 7;
-
-  @include mq($bp-xl) {
-    grid-column: span 2;
-  }
-
-  @include mq(600px) {
-    grid-column: auto;
-  }
+.skill-group__title {
+  margin-bottom: 0.85rem;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.5vw, 1.3rem);
+  font-weight: 600;
+  line-height: 1.25;
 }
 
-.skill-card--frontend {
-  grid-column: span 5;
-
-  @include mq($bp-xl) {
-    grid-column: auto;
-  }
+.skill-list {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.skill-card__head {
-  display: flex;
-  align-items: baseline;
-  gap: 0.7rem;
-  padding-bottom: 0.9rem;
-  border-bottom: 1px solid var(--border);
-}
-
-.skill-card__index {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--accent);
-}
-
-.skill-card__title {
-  font-size: 1.08rem;
-  letter-spacing: -0.015em;
+.skill-list li {
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  line-height: 1.55;
 }

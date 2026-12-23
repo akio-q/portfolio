@@ -8,101 +8,101 @@
 $bp-sm: 480px;
 $bp-md: 768px;
 $bp-lg: 960px;
-$bp-xl: 1120px;
 
 // Shared non-color tokens
 :root {
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
-    monospace;
+  --font-sans: "Spline Sans", system-ui, -apple-system, "Segoe UI", Roboto,
+    sans-serif;
+  --font-display: "Zilla Slab", "Spline Sans", Georgia, serif;
 
-  --container: 1160px;
-  --header-height: 72px;
+  --container: 1140px;
+  --header-height: 64px;
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
+  --radius-control: 6px;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --speed: 0.25s;
+  --speed: 0.2s;
 
-  --section-padding: clamp(4.5rem, 9vw, 7.5rem);
+  --section-padding: clamp(3.75rem, 6vw, 5.75rem);
 }
 
-@mixin theme-dark {
-  color-scheme: dark;
-
-  --bg: #0b0c0f;
-  --bg-elevated: #101217;
-  --surface: #13151a;
-  --surface-2: #1a1d24;
-  --border: #262a34;
-  --border-strong: #3a4050;
-  --text: #eef0f4;
-  --text-soft: #c7ccd6;
-  --muted: #9aa2b1;
-
-  --accent: #98a6ff;
-  --accent-strong: #b6c0ff;
-  --accent-soft: rgba(152, 166, 255, 0.1);
-  --accent-border: rgba(152, 166, 255, 0.34);
-  --on-accent: #0b0c0f;
-
-  --header-bg: rgba(11, 12, 15, 0.82);
-  --grid-dot: rgba(255, 255, 255, 0.09);
-  --glow: rgba(152, 166, 255, 0.14);
-  --scrim: rgba(5, 6, 9, 0.72);
-
-  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03),
-    0 22px 48px -28px rgba(0, 0, 0, 0.7);
-  --shadow-float: 0 24px 60px -24px rgba(0, 0, 0, 0.65);
-
-  --selection-bg: rgba(152, 166, 255, 0.32);
-  --selection-text: #ffffff;
-}
-
+// Chalk & Pine
 @mixin theme-light {
   color-scheme: light;
 
-  --bg: #f7f6f2;
-  --bg-elevated: #f0eee7;
-  --surface: #ffffff;
-  --surface-2: #f0eee7;
-  --border: #ded9cd;
-  --border-strong: #c5bfb0;
-  --text: #14161a;
-  --text-soft: #343943;
-  --muted: #5a606d;
+  --bg: #f1f2ec;
+  --panel: #e2e6da;
+  --text: #171b17;
+  --muted: #4a554a;
 
-  --accent: #3b4fd8;
-  --accent-strong: #2c3dbb;
-  --accent-soft: rgba(59, 79, 216, 0.08);
-  --accent-border: rgba(59, 79, 216, 0.3);
-  --on-accent: #ffffff;
+  --accent: #1e5b45;
+  --accent-strong: #164634;
+  --accent-soft: rgba(30, 91, 69, 0.08);
+  --on-accent: #f7f8f3;
 
-  --header-bg: rgba(247, 246, 242, 0.86);
-  --grid-dot: rgba(20, 22, 26, 0.13);
-  --glow: rgba(59, 79, 216, 0.09);
-  --scrim: rgba(20, 22, 26, 0.5);
+  --hairline: #c9cec2;
+  --control-border: #788378;
 
-  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.7) inset,
-    0 20px 44px -30px rgba(20, 22, 26, 0.28);
-  --shadow-float: 0 24px 60px -28px rgba(20, 22, 26, 0.35);
+  --header-bg: rgba(241, 242, 236, 0.9);
+  --scrim: rgba(23, 27, 23, 0.48);
+  --shadow-float: 0 16px 40px -24px rgba(23, 27, 23, 0.45);
 
-  --selection-bg: rgba(59, 79, 216, 0.18);
-  --selection-text: #14161a;
+  --selection-bg: rgba(30, 91, 69, 0.18);
+  --selection-text: #171b17;
+
+  // Signature Pine band (Services)
+  --pine-bg: #1e5b45;
+  --pine-text: #f7f8f3;
+  --pine-muted: #cfe5d6;
+  --pine-accent: #cfe5d6;
+  --pine-accent-strong: #f7f8f3;
+  --pine-hairline: rgba(247, 248, 243, 0.24);
+  --pine-control-border: #cfe5d6;
 }
 
-// Dark is the base theme; light is applied via data-theme or OS preference
+// Night Ledger
+@mixin theme-dark {
+  color-scheme: dark;
+
+  --bg: #171a16;
+  --panel: #262b24;
+  --text: #eceee5;
+  --muted: #a7aea2;
+
+  --accent: #96cda8;
+  --accent-strong: #b2dfc0;
+  --accent-soft: rgba(150, 205, 168, 0.1);
+  --on-accent: #10150f;
+
+  --hairline: #32392f;
+  --control-border: #687865;
+
+  --header-bg: rgba(23, 26, 22, 0.9);
+  --scrim: rgba(5, 7, 5, 0.65);
+  --shadow-float: 0 18px 44px -22px rgba(0, 0, 0, 0.7);
+
+  --selection-bg: rgba(150, 205, 168, 0.26);
+  --selection-text: #10150f;
+
+  // Signature Pine band (Services)
+  --pine-bg: #1a3328;
+  --pine-text: #eceee5;
+  --pine-muted: #a7aea2;
+  --pine-accent: #96cda8;
+  --pine-accent-strong: #b2dfc0;
+  --pine-hairline: rgba(236, 238, 229, 0.16);
+  --pine-control-border: #96cda8;
+}
+
+// Light is the base theme; dark is applied via data-theme or OS preference
 // (when JavaScript has not set data-theme yet).
 :root {
-  @include theme-dark;
+  @include theme-light;
 }
 
-@media (prefers-color-scheme: light) {
+@media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    @include theme-light;
+    @include theme-dark;
   }
 }
 

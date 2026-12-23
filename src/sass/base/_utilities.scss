@@ -10,32 +10,8 @@
   }
 }
 
-.mono {
-  font-family: var(--font-mono);
-}
-
-.text-accent {
-  color: var(--accent);
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent);
-
-  &::before {
-    content: "";
-    width: 1.5rem;
-    height: 1px;
-    background-color: currentColor;
-    opacity: 0.75;
-  }
+.visually-hidden {
+  @include visually-hidden;
 }
 
 .skip-link {
@@ -44,7 +20,7 @@
   left: 0.75rem;
   z-index: 200;
   padding: 0.65rem 0.9rem;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-control);
   background-color: var(--accent);
   color: var(--on-accent);
   font-size: 0.85rem;
@@ -56,26 +32,5 @@
     outline: 2px solid var(--text);
     outline-offset: 3px;
     transform: none;
-  }
-}
-
-// Scroll reveal — the .reveal class is added by JavaScript only, so content
-// is always visible when JS is unavailable.
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
-}
-
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
   }
 }

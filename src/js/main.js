@@ -2,12 +2,12 @@
   "use strict";
 
   const root = document.documentElement;
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   /* ------------------------------------------------------------------------ *
    * Theme toggle (the initial theme is applied by the inline <head> script)
    * ------------------------------------------------------------------------ */
   const THEME_STORAGE_KEY = "theme";
+  const THEME_COLORS = { light: "#f1f2ec", dark: "#171a16" };
 
   function initTheme() {
     const toggle = document.querySelector("[data-theme-toggle]");
@@ -15,22 +15,38 @@
 
     const currentTheme = () => {
       const value = root.getAttribute("data-theme");
-      return value === "light" ? "light" : "dark";
+      if (value === "light" || value === "dark") return value;
+      return window.matchMedia &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
     };
 
-    const syncLabel = (theme) => {
+    const syncThemeColor = (theme) => {
+      const metas = Array.from(
+        document.querySelectorAll('meta[name="theme-color"]'),
+      );
+      if (!metas.length) return;
+      const [active, ...rest] = metas;
+      active.removeAttribute("media");
+      active.setAttribute("content", THEME_COLORS[theme]);
+      rest.forEach((meta) => meta.remove());
+    };
+
+    const syncTheme = (theme) => {
       const label =
         theme === "dark" ? "Switch to light theme" : "Switch to dark theme";
       toggle.setAttribute("aria-label", label);
       toggle.setAttribute("title", label);
+      syncThemeColor(theme);
     };
 
-    syncLabel(currentTheme());
+    syncTheme(currentTheme());
 
     toggle.addEventListener("click", () => {
       const next = currentTheme() === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
-      syncLabel(next);
+      syncTheme(next);
       try {
         window.localStorage.setItem(THEME_STORAGE_KEY, next);
       } catch (error) {
@@ -48,7 +64,7 @@
     if (!toggle || !drawer) return;
 
     const focusableSelector =
-      'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+      'a[href], button:not([disabled]):not([tabindex="-1"]), [tabindex]:not([tabindex="-1"])';
     let lastFocused = null;
 
     const isOpen = () => drawer.classList.contains("is-open");
@@ -57,22 +73,25 @@
       toggle.setAttribute("aria-expanded", String(open));
       toggle.setAttribute(
         "aria-label",
-        open ? "Close navigation menu" : "Open navigation menu"
+        open ? "Close navigation menu" : "Open navigation menu",
       );
       drawer.classList.toggle("is-open", open);
       root.classList.toggle("nav-open", open);
 
       if (open) {
         drawer.removeAttribute("inert");
-        lastFocused =
-          document.activeElement && document.activeElement !== document.body
-            ? document.activeElement
-            : toggle;
+        // The header toggle is the only opener, so focus returns there on
+        // close even on browsers that do not focus tapped buttons.
+        lastFocused = toggle;
         const first = drawer.querySelector(focusableSelector);
         if (first) first.focus();
       } else {
         drawer.setAttribute("inert", "");
-        if (restoreFocus && lastFocused && typeof lastFocused.focus === "function") {
+        if (
+          restoreFocus &&
+          lastFocused &&
+          typeof lastFocused.focus === "function"
+        ) {
           lastFocused.focus();
         }
       }
@@ -109,7 +128,7 @@
       if (event.key !== "Tab") return;
 
       const focusable = Array.from(
-        drawer.querySelectorAll(focusableSelector)
+        drawer.querySelectorAll(focusableSelector),
       ).filter((element) => element.getClientRects().length > 0);
       if (!focusable.length) return;
 
@@ -130,7 +149,9 @@
    * Scroll spy — highlights the nav link of the section in view
    * ------------------------------------------------------------------------ */
   function initScrollSpy() {
-    const links = Array.from(document.querySelectorAll(".nav__link[href^='#']"));
+    const links = Array.from(
+      document.querySelectorAll(".nav__link[href^='#']"),
+    );
     if (!links.length || !("IntersectionObserver" in window)) return;
 
     const linkBySection = new Map();
@@ -140,6 +161,8 @@
       if (section) linkBySection.set(section, link);
     });
     if (!linkBySection.size) return;
+
+    const activeSections = new Set();
 
     const setActive = (activeLink) => {
       links.forEach((link) => {
@@ -156,284 +179,450 @@
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(linkBySection.get(entry.target));
+          if (entry.isIntersecting) {
+            activeSections.add(entry.target);
+          } else {
+            activeSections.delete(entry.target);
+          }
         });
+
+        const current = Array.from(linkBySection.keys()).find((section) =>
+          activeSections.has(section),
+        );
+        setActive(current ? linkBySection.get(current) : null);
       },
-      { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
+      { rootMargin: "-45% 0px -50% 0px", threshold: 0 },
     );
 
     linkBySection.forEach((_link, section) => observer.observe(section));
   }
 
   /* ------------------------------------------------------------------------ *
-   * Scroll reveal — progressive enhancement (content stays visible without JS)
+   * Projects — scroll-snap slider, drag, grid toggle, and position readout
    * ------------------------------------------------------------------------ */
-  function initReveal() {
-    const elements = Array.from(document.querySelectorAll("[data-reveal]"));
-    if (!elements.length) return;
-    if (!("IntersectionObserver" in window) || reducedMotion.matches) return;
+  function initProjects() {
+    const section = document.querySelector("[data-projects]");
+    if (!section) return;
 
-    elements.forEach((element) => element.classList.add("reveal"));
+    const track = section.querySelector("[data-projects-track]");
+    const cards = Array.from(section.querySelectorAll("[data-project]"));
+    if (!track || !cards.length) return;
 
-    const observer = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-visible");
-          obs.unobserve(entry.target);
-        });
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
-    );
+    const prevBtn = section.querySelector("[data-projects-prev]");
+    const nextBtn = section.querySelector("[data-projects-next]");
+    const progressFill = section.querySelector("[data-projects-progress]");
+    const positionEl = section.querySelector("[data-projects-position]");
+    const toggleBtn = section.querySelector("[data-projects-view-toggle]");
+    const statusEl = section.querySelector("[data-projects-status]");
 
-    elements.forEach((element) => observer.observe(element));
-  }
+    const motionQuery =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)");
+    const prefersReduced = () => !!(motionQuery && motionQuery.matches);
 
-  /* ------------------------------------------------------------------------ *
-   * Projects — Featured / Archive tabs
-   * ------------------------------------------------------------------------ */
-  function initProjectTabs() {
-    const tablist = document.querySelector("[data-project-tabs]");
-    if (!tablist) return;
-
-    const tabs = Array.from(tablist.querySelectorAll("[role='tab']"));
-    const hint = document.querySelector(".projects__hint");
-
-    const activate = (tab, shouldFocus = true) => {
-      tabs.forEach((item) => {
-        const selected = item === tab;
-        item.setAttribute("aria-selected", String(selected));
-        item.tabIndex = selected ? 0 : -1;
-        item.classList.toggle("is-active", selected);
-        const panel = document.getElementById(item.getAttribute("aria-controls"));
-        if (panel) panel.hidden = !selected;
-      });
-      // The case-study hint only applies to the Featured collection.
-      if (hint) hint.hidden = tab.id === "tab-archive";
-      if (shouldFocus) tab.focus();
-    };
-
-    tabs.forEach((tab, index) => {
-      tab.addEventListener("click", () => activate(tab, false));
-      tab.addEventListener("keydown", (event) => {
-        let nextIndex = null;
-        if (event.key === "ArrowRight") {
-          nextIndex = (index + 1) % tabs.length;
-        } else if (event.key === "ArrowLeft") {
-          nextIndex = (index - 1 + tabs.length) % tabs.length;
-        } else if (event.key === "Home") {
-          nextIndex = 0;
-        } else if (event.key === "End") {
-          nextIndex = tabs.length - 1;
-        }
-        if (nextIndex === null) return;
-        event.preventDefault();
-        activate(tabs[nextIndex]);
-      });
+    const total = cards.length;
+    document.querySelectorAll("[data-projects-total]").forEach((element) => {
+      element.textContent = String(total);
     });
-  }
 
-  /* ------------------------------------------------------------------------ *
-   * Project case-study modal
-   * Content mirrors the resume; only verified links are listed.
-   * ------------------------------------------------------------------------ */
-  const EXTERNAL_ICON =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>';
+    const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+    const isGrid = () => section.classList.contains("is-grid");
+    const getMaxScroll = () =>
+      Math.max(0, track.scrollWidth - track.clientWidth);
 
-  const PROJECTS = {
-    structlab: {
-      kicker: "Featured project · 01",
-      title: "StructLab",
-      image: "./img/works/struct-lab-preview.jpg",
-      imageAlt: "StructLab logo — branching data structure diagram",
-      summary:
-        "An interactive learning platform for visualizing five data structures — arrays, stacks, queues, deques, and linked lists — through step-by-step operations and playback controls.",
-      highlights: [
-        "Visualizes arrays, stacks, queues, deques, and linked lists through step-by-step operations and playback controls.",
-        "Modular TypeScript architecture separating data-structure logic, execution traces, and UI rendering.",
-        "374 unit/component tests and 12 Playwright end-to-end tests.",
-        "GitHub Actions quality gate covering linting, type checking, unit tests, formatting, and production builds.",
-      ],
-      tags: [
-        "TypeScript",
-        "Vitest",
-        "React Testing Library",
-        "Playwright",
-        "GitHub Actions",
-      ],
-      links: [
-        {
-          label: "Live demo",
-          href: "https://struct-lab-playground.vercel.app/",
-        },
-        {
-          label: "GitHub",
-          href: "https://github.com/akio-q/struct-lab",
-        },
-      ],
-    },
-    anisurf: {
-      kicker: "Featured project · 02",
-      title: "AniSurf",
-      image: "./img/works/anime-app-preview.jpg",
-      imageAlt: "AniSurf anime discovery application preview",
-      summary:
-        "A responsive anime discovery application built with React and Redux, with client-side caching, debounced API requests, and Firebase Authentication.",
-      highlights: [
-        "Built a responsive anime discovery application with React and Redux.",
-        "Implemented client-side caching and debounced API requests to reduce redundant calls and handle rate limits.",
-        "Integrated Firebase Authentication and implemented dynamic search and filtering across external REST APIs.",
-      ],
-      tags: ["React", "Redux", "Firebase Authentication", "REST APIs"],
-      links: [
-        {
-          label: "Live demo",
-          href: "https://anisurf.netlify.app/",
-        },
-      ],
-    },
-    "inventory-system": {
-      kicker: "Featured project · 03",
-      title: "Electronic Store Inventory System",
-      image: null,
-      imageAlt: "",
-      summary:
-        "An object-oriented C++ CLI inventory manager using encapsulation, custom class hierarchies, and file I/O for persistent data storage.",
-      highlights: [
-        "Object-oriented C++ command-line inventory manager.",
-        "Encapsulation and custom class hierarchies to model inventory records.",
-        "File I/O for persistent data storage.",
-      ],
-      tags: ["C++", "OOP", "CLI", "File I/O"],
-      links: [],
-    },
-  };
+    let snapTargets = [0];
+    let savedScroll = 0;
+    let desiredGrid = false;
+    let switching = false;
+    let switchTimer = null;
+    let statusTimer = null;
+    let rafId = 0;
 
-  function initProjectModal() {
-    const modal = document.getElementById("project-modal");
-    if (!modal || typeof modal.showModal !== "function") return;
-
-    const kicker = modal.querySelector("[data-modal-kicker]");
-    const title = modal.querySelector("[data-modal-title]");
-    const media = modal.querySelector("[data-modal-media]");
-    const image = modal.querySelector("[data-modal-image]");
-    const summary = modal.querySelector("[data-modal-summary]");
-    const highlights = modal.querySelector("[data-modal-highlights]");
-    const tags = modal.querySelector("[data-modal-tags]");
-    const actions = modal.querySelector("[data-modal-actions]");
-    const body = modal.querySelector(".modal__body");
-
-    let trigger = null;
-
-    const buildActionLink = (link) => {
-      const anchor = document.createElement("a");
-      anchor.className = "btn btn--small btn--ghost";
-      anchor.href = link.href;
-      anchor.target = "_blank";
-      anchor.rel = "noopener noreferrer";
-      anchor.textContent = link.label;
-      anchor.insertAdjacentHTML("beforeend", EXTERNAL_ICON);
-      return anchor;
+    const scrollToLeft = (left, smooth) => {
+      const behavior = smooth && !prefersReduced() ? "smooth" : "auto";
+      if (typeof track.scrollTo === "function") {
+        track.scrollTo({ left, behavior });
+      } else {
+        track.scrollLeft = left;
+      }
     };
 
-    const openModal = (key, opener) => {
-      const project = PROJECTS[key];
-      if (!project) return;
-      trigger = opener;
-
-      kicker.textContent = project.kicker;
-      title.textContent = project.title;
-      summary.textContent = project.summary;
-
-      highlights.replaceChildren(
-        ...project.highlights.map((text) => {
-          const item = document.createElement("li");
-          item.textContent = text;
-          return item;
-        })
+    const computeTargets = () => {
+      const max = getMaxScroll();
+      if (max <= 1) {
+        snapTargets = [0];
+        return;
+      }
+      const trackRect = track.getBoundingClientRect();
+      const roundedMax = Math.round(max);
+      const points = cards.map((card) => {
+        const rect = card.getBoundingClientRect();
+        const start = rect.left - trackRect.left + track.scrollLeft;
+        return clamp(Math.round(start), 0, roundedMax);
+      });
+      const unique = Array.from(new Set([0, ...points, roundedMax])).sort(
+        (a, b) => a - b,
       );
-
-      tags.replaceChildren(
-        ...project.tags.map((text) => {
-          const item = document.createElement("li");
-          item.className = "tag";
-          item.textContent = text;
-          return item;
-        })
+      snapTargets = unique.filter(
+        (value, index) => index === 0 || value - unique[index - 1] > 2,
       );
+    };
 
-      if (project.image) {
-        image.src = project.image;
-        image.alt = project.imageAlt;
-        media.hidden = false;
+    const getNearestTarget = (left) => {
+      let nearest = snapTargets[0] || 0;
+      let best = Infinity;
+      snapTargets.forEach((target) => {
+        const distance = Math.abs(target - left);
+        if (distance < best) {
+          best = distance;
+          nearest = target;
+        }
+      });
+      return nearest;
+    };
+
+    const updateProgress = () => {
+      if (!progressFill) return;
+      const max = getMaxScroll();
+      const progress = max > 0 ? clamp(track.scrollLeft / max, 0, 1) : 0;
+      const visible =
+        track.scrollWidth > 0
+          ? clamp(track.clientWidth / track.scrollWidth, 0, 1)
+          : 1;
+      progressFill.style.width = `${(visible * 100).toFixed(2)}%`;
+      const shift =
+        visible > 0 ? (progress * (1 - visible) * 100) / visible : 0;
+      progressFill.style.transform = `translateX(${shift.toFixed(2)}%)`;
+    };
+
+    const getVisibleRange = () => {
+      const trackRect = track.getBoundingClientRect();
+      const visible = [];
+      let bestIndex = 0;
+      let bestRatio = -1;
+
+      cards.forEach((card, index) => {
+        const rect = card.getBoundingClientRect();
+        const shown = Math.max(
+          0,
+          Math.min(rect.right, trackRect.right) -
+            Math.max(rect.left, trackRect.left),
+        );
+        const ratio = rect.width > 0 ? shown / rect.width : 0;
+        if (ratio > bestRatio) {
+          bestRatio = ratio;
+          bestIndex = index;
+        }
+        if (ratio >= 0.5) visible.push(index);
+      });
+
+      return visible.length ? visible : [bestIndex];
+    };
+
+    const updatePosition = () => {
+      if (!positionEl) return;
+      if (isGrid()) {
+        positionEl.textContent = `1–${total}`;
+        return;
+      }
+      const visible = getVisibleRange();
+      const first = visible[0] + 1;
+      const last = visible[visible.length - 1] + 1;
+      positionEl.textContent =
+        first === last ? String(first) : `${first}–${last}`;
+    };
+
+    const updateControls = () => {
+      const max = getMaxScroll();
+      const left = track.scrollLeft;
+      if (prevBtn) prevBtn.disabled = isGrid() || left <= 2;
+      if (nextBtn) nextBtn.disabled = isGrid() || left >= max - 2;
+      updateProgress();
+      updatePosition();
+    };
+
+    const refresh = () => {
+      computeTargets();
+      updateControls();
+    };
+
+    const step = (direction) => {
+      if (isGrid()) return;
+      computeTargets();
+      const left = track.scrollLeft;
+      let targetIndex = -1;
+      if (direction > 0) {
+        targetIndex = snapTargets.findIndex((target) => target > left + 2);
       } else {
-        image.removeAttribute("src");
-        image.alt = "";
-        media.hidden = true;
+        for (let index = snapTargets.length - 1; index >= 0; index -= 1) {
+          if (snapTargets[index] < left - 2) {
+            targetIndex = index;
+            break;
+          }
+        }
+      }
+      if (targetIndex === -1) return;
+      scrollToLeft(snapTargets[targetIndex], true);
+    };
+
+    const announceView = () => {
+      if (!statusEl || isGrid()) return;
+      const trackRect = track.getBoundingClientRect();
+      const visible = [];
+      cards.forEach((card, index) => {
+        const rect = card.getBoundingClientRect();
+        const shown =
+          Math.min(rect.right, trackRect.right) -
+          Math.max(rect.left, trackRect.left);
+        if (shown > rect.width * 0.25) visible.push(index);
+      });
+      if (!visible.length) return;
+      const first = visible[0] + 1;
+      const last = visible[visible.length - 1] + 1;
+      statusEl.textContent =
+        first === last
+          ? `Showing project ${first} of ${total}.`
+          : `Showing projects ${first} to ${last} of ${total}.`;
+    };
+
+    const scheduleStatus = () => {
+      if (!statusEl || isGrid()) return;
+      window.clearTimeout(statusTimer);
+      statusTimer = window.setTimeout(announceView, 160);
+    };
+
+    /* Drag-to-scroll (mouse/pen only; touch uses native scrolling) */
+    const DRAG_THRESHOLD = 6;
+    let dragPointer = null;
+    let dragStartX = 0;
+    let dragStartScroll = 0;
+    let dragActive = false;
+    let snapLocked = false;
+    let settleTimer = null;
+    let snapFallback = null;
+    let suppressClick = false;
+    let suppressTimer = null;
+
+    const lockSnap = () => {
+      if (snapLocked) return;
+      snapLocked = true;
+      section.classList.add("is-snap-locked");
+    };
+
+    const releaseSnap = () => {
+      if (!snapLocked) return;
+      snapLocked = false;
+      window.clearTimeout(snapFallback);
+      window.clearTimeout(settleTimer);
+      section.classList.remove("is-snap-locked");
+      updateControls();
+    };
+
+    const suppressNextClick = () => {
+      suppressClick = true;
+      window.clearTimeout(suppressTimer);
+      suppressTimer = window.setTimeout(() => {
+        suppressClick = false;
+      }, 0);
+    };
+
+    const endDrag = (event) => {
+      if (dragPointer === null) return;
+      if (event && event.pointerId !== dragPointer) return;
+      const wasActive = dragActive;
+      const pointerId = dragPointer;
+      dragPointer = null;
+      dragActive = false;
+      section.classList.remove("is-dragging");
+
+      if (
+        wasActive &&
+        typeof track.hasPointerCapture === "function" &&
+        track.hasPointerCapture(pointerId)
+      ) {
+        try {
+          track.releasePointerCapture(pointerId);
+        } catch (error) {
+          /* Pointer capture may already be released. */
+        }
       }
 
-      actions.replaceChildren(...project.links.map(buildActionLink));
+      if (!wasActive) return;
 
-      modal.showModal();
-      root.classList.add("modal-open");
-      if (body) body.scrollTop = 0;
-    };
+      suppressNextClick();
+      computeTargets();
+      const target = getNearestTarget(track.scrollLeft);
 
-    const closeModal = () => {
-      if (modal.open) modal.close();
-    };
-
-    // Keep keyboard focus inside the modal (first <-> last focusable element).
-    const modalFocusableSelector =
-      'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
-
-    modal.addEventListener("keydown", (event) => {
-      if (event.key !== "Tab") return;
-
-      const focusable = Array.from(
-        modal.querySelectorAll(modalFocusableSelector)
-      ).filter((element) => element.getClientRects().length > 0);
-      if (!focusable.length) {
-        event.preventDefault();
+      if (prefersReduced() || Math.abs(track.scrollLeft - target) < 1) {
+        track.scrollLeft = target;
+        releaseSnap();
         return;
       }
 
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      const activeInside = modal.contains(document.activeElement);
+      scrollToLeft(target, true);
+      window.clearTimeout(snapFallback);
+      snapFallback = window.setTimeout(releaseSnap, 900);
+    };
 
-      if (event.shiftKey) {
-        if (!activeInside || document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
+    track.addEventListener("dragstart", (event) => event.preventDefault());
+
+    track.addEventListener("selectstart", (event) => {
+      if (dragPointer !== null) event.preventDefault();
+    });
+
+    track.addEventListener("pointerdown", (event) => {
+      if (isGrid()) return;
+      if (event.pointerType === "touch") return;
+      if (event.button !== 0) return;
+      dragPointer = event.pointerId;
+      dragStartX = event.clientX;
+      dragStartScroll = track.scrollLeft;
+      dragActive = false;
+    });
+
+    track.addEventListener("pointermove", (event) => {
+      if (dragPointer === null || event.pointerId !== dragPointer) return;
+      const dx = event.clientX - dragStartX;
+      if (!dragActive) {
+        if (Math.abs(dx) < DRAG_THRESHOLD) return;
+        dragActive = true;
+        lockSnap();
+        section.classList.add("is-dragging");
+        if (typeof track.setPointerCapture === "function") {
+          try {
+            track.setPointerCapture(dragPointer);
+          } catch (error) {
+            /* Pointer capture is an enhancement. */
+          }
         }
-      } else if (!activeInside || document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
       }
+      if (event.cancelable) event.preventDefault();
+      track.scrollLeft = dragStartScroll - dx;
     });
 
-    modal.addEventListener("click", (event) => {
-      if (event.target === modal || event.target.closest("[data-modal-close]")) {
-        closeModal();
-      }
-    });
+    track.addEventListener("pointerup", endDrag);
+    track.addEventListener("pointercancel", endDrag);
 
-    modal.addEventListener("close", () => {
-      root.classList.remove("modal-open");
-      if (trigger && typeof trigger.focus === "function") trigger.focus();
-      trigger = null;
-    });
+    track.addEventListener(
+      "scroll",
+      () => {
+        if (isGrid()) return;
+        if (!rafId) {
+          rafId = window.requestAnimationFrame(() => {
+            rafId = 0;
+            updateControls();
+          });
+        }
+        scheduleStatus();
+        if (snapLocked && !dragActive) {
+          window.clearTimeout(settleTimer);
+          settleTimer = window.setTimeout(releaseSnap, 160);
+        }
+      },
+      { passive: true },
+    );
 
-    document.querySelectorAll("[data-project-open]").forEach((button) => {
-      button.addEventListener("click", () => {
-        openModal(button.getAttribute("data-project-open"), button);
+    if ("onscrollend" in window) {
+      track.addEventListener("scrollend", () => {
+        if (snapLocked && !dragActive) releaseSnap();
       });
+    }
+
+    track.addEventListener(
+      "click",
+      (event) => {
+        if (!suppressClick) return;
+        suppressClick = false;
+        window.clearTimeout(suppressTimer);
+        event.preventDefault();
+        event.stopPropagation();
+      },
+      true,
+    );
+
+    track.addEventListener("keydown", (event) => {
+      if (isGrid()) return;
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        step(-1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        step(1);
+      }
     });
+
+    if (prevBtn) prevBtn.addEventListener("click", () => step(-1));
+    if (nextBtn) nextBtn.addEventListener("click", () => step(1));
+
+    const applyMode = (grid) => {
+      if (grid) {
+        savedScroll = track.scrollLeft;
+        window.clearTimeout(statusTimer);
+        section.classList.add("is-grid");
+        track.removeAttribute("aria-roledescription");
+        track.removeAttribute("aria-describedby");
+        track.removeAttribute("tabindex");
+        if (statusEl) statusEl.textContent = `Showing all ${total} projects.`;
+        if (prevBtn) prevBtn.disabled = true;
+        if (nextBtn) nextBtn.disabled = true;
+        updateProgress();
+        updatePosition();
+        return;
+      }
+      section.classList.remove("is-grid");
+      track.setAttribute("aria-roledescription", "carousel");
+      track.setAttribute("aria-describedby", "projects-instructions");
+      track.setAttribute("tabindex", "0");
+      computeTargets();
+      track.scrollLeft = clamp(savedScroll, 0, getMaxScroll());
+      refresh();
+      scheduleStatus();
+      window.requestAnimationFrame(refresh);
+    };
+
+    const scheduleMode = () => {
+      if (prefersReduced()) {
+        window.clearTimeout(switchTimer);
+        switching = false;
+        track.classList.remove("is-switching");
+        applyMode(desiredGrid);
+        return;
+      }
+      if (switching) return;
+      switching = true;
+      track.classList.add("is-switching");
+      switchTimer = window.setTimeout(() => {
+        switching = false;
+        applyMode(desiredGrid);
+        track.classList.remove("is-switching");
+      }, 140);
+    };
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => {
+        desiredGrid = !desiredGrid;
+        toggleBtn.setAttribute("aria-pressed", String(desiredGrid));
+        scheduleMode();
+      });
+    }
+
+    if ("ResizeObserver" in window) {
+      const observer = new ResizeObserver(() => {
+        if (!isGrid()) refresh();
+      });
+      observer.observe(track);
+    } else {
+      window.addEventListener("resize", () => {
+        if (!isGrid()) refresh();
+      });
+    }
+
+    refresh();
   }
 
   /* ------------------------------------------------------------------------ *
-   * Contact — copy email, toast feedback, and the existing form notice
+   * Contact — copy email, toast feedback, and Netlify Forms AJAX submission
    * ------------------------------------------------------------------------ */
   function initContact() {
     const toast = document.querySelector("[data-toast]");
@@ -454,6 +643,7 @@
         await navigator.clipboard.writeText(text);
         return true;
       }
+      const previousFocus = document.activeElement;
       const helper = document.createElement("textarea");
       helper.value = text;
       helper.setAttribute("readonly", "");
@@ -468,6 +658,9 @@
         copied = false;
       }
       helper.remove();
+      if (previousFocus && typeof previousFocus.focus === "function") {
+        previousFocus.focus({ preventScroll: true });
+      }
       return copied;
     };
 
@@ -477,9 +670,7 @@
         if (!email) return;
         try {
           const copied = await copyText(email);
-          showToast(
-            copied ? `Email copied: ${email}` : `Email: ${email}`
-          );
+          showToast(copied ? `Email copied: ${email}` : `Email: ${email}`);
         } catch (error) {
           showToast(`Email: ${email}`);
         }
@@ -488,18 +679,105 @@
 
     const form = document.querySelector("[data-contact-form]");
     if (!form) return;
-    const status = form.querySelector("[data-form-status]");
 
-    form.addEventListener("submit", (event) => {
+    const status = form.querySelector("[data-form-status]");
+    const submit = form.querySelector("[data-submit]");
+    const submitLabel = form.querySelector("[data-submit-label]");
+    const submitIdleLabel = submitLabel ? submitLabel.textContent : "";
+    let sending = false;
+
+    const clearStatus = () => {
+      if (!status) return;
+      status.replaceChildren();
+      status.classList.remove("is-visible", "is-success", "is-error");
+    };
+
+    const setStatus = (kind, nodes) => {
+      if (!status) return;
+      status.replaceChildren(...nodes);
+      status.classList.add("is-visible", `is-${kind}`);
+    };
+
+    const createLink = (text, href, external = false) => {
+      const anchor = document.createElement("a");
+      anchor.textContent = text;
+      anchor.href = href;
+      if (external) {
+        anchor.target = "_blank";
+        anchor.rel = "noopener noreferrer";
+      }
+      return anchor;
+    };
+
+    const showSuccess = () => {
+      setStatus("success", [
+        document.createTextNode("Thanks, your message was sent."),
+      ]);
+    };
+
+    const showError = () => {
+      setStatus("error", [
+        document.createTextNode(
+          "Your message couldn’t be sent. Please try again, or email ",
+        ),
+        createLink("wolf.valentyn@gmail.com", "mailto:wolf.valentyn@gmail.com"),
+        document.createTextNode(", or message me on "),
+        createLink("Telegram", "https://t.me/akio_q", true),
+        document.createTextNode(" or "),
+        createLink(
+          "Discord",
+          "https://discordapp.com/users/579585472821723136",
+          true,
+        ),
+        document.createTextNode("."),
+      ]);
+    };
+
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
+      if (sending) return;
       if (!form.checkValidity()) {
         form.reportValidity();
         return;
       }
-      if (!status) return;
-      status.textContent =
-        "Thanks! This form isn’t connected to a server yet — and since I’m not yet eighteen, I can’t take responsibility for your details. Please email me at wolf.valentyn@gmail.com or message me on Telegram or Discord instead. Thanks for understanding!";
-      status.classList.add("is-visible");
+
+      sending = true;
+      const submitWasFocused = document.activeElement === submit;
+      clearStatus();
+      form.setAttribute("aria-busy", "true");
+
+      if (submit) submit.disabled = true;
+      if (submitLabel) submitLabel.textContent = "Sending…";
+
+      try {
+        const formData = new FormData(form);
+        const response = await fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams(formData).toString(),
+        });
+        if (!response.ok) {
+          throw new Error(`Request failed with status ${response.status}`);
+        }
+        form.reset();
+        showSuccess();
+      } catch (error) {
+        showError();
+      } finally {
+        sending = false;
+        form.removeAttribute("aria-busy");
+        if (submit) {
+          submit.disabled = false;
+          if (
+            submitWasFocused &&
+            document.activeElement === document.body &&
+            typeof submit.focus === "function"
+          ) {
+            submit.focus({ preventScroll: true });
+          }
+        }
+        if (submitLabel) submitLabel.textContent = submitIdleLabel;
+      }
     });
   }
 
@@ -516,9 +794,7 @@
   initTheme();
   initNavigation();
   initScrollSpy();
-  initReveal();
-  initProjectTabs();
-  initProjectModal();
+  initProjects();
   initContact();
   initYear();
 })();
