@@ -5,8 +5,9 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: calc(100vh - var(--header-height) - 1px);
-  min-height: calc(100svh - var(--header-height) - 1px);
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-bottom: calc(var(--section-padding) + var(--header-height) + 1px);
   scroll-margin-top: 1px;
 }
 
