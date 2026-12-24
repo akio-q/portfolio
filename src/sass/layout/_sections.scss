@@ -25,7 +25,6 @@ section[id] {
 
 // About: Panel band separated from the Hero by a crisp top hairline.
 .section--about {
-  padding-top: clamp(2.5rem, 4vw, 3.25rem);
   border-top: 1px solid var(--hairline);
 }
 

@@ -2,12 +2,6 @@
 @use "../abstracts/mixins" as *;
 
 .experience {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: calc(100vh - var(--header-height));
-  min-height: calc(100svh - var(--header-height));
-  padding-block: clamp(1.25rem, 2.6vh, 2.25rem);
   scroll-margin-top: var(--header-height);
 
   .section-head {
