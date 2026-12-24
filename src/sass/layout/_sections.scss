@@ -9,14 +9,14 @@
 .site-end {
   display: flex;
   flex-direction: column;
-  min-height: calc(100vh - var(--header-height) - 1px);
-  min-height: calc(100svh - var(--header-height) - 1px);
+  min-height: calc(100vh - var(--header-height));
+  min-height: calc(100svh - var(--header-height));
 }
 
-// Anchor targets sit flush under the sticky header + its 1px hairline.
+// Every anchored target sits flush below the sticky header.
 #main,
-#top {
-  scroll-margin-top: 1px;
+section[id] {
+  scroll-margin-top: var(--header-height);
 }
 
 .section--band {

@@ -6,9 +6,9 @@
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  // Full viewport below the sticky header (64px + 1px bottom hairline).
-  min-height: calc(100vh - var(--header-height) - 1px);
-  min-height: calc(100svh - var(--header-height) - 1px);
+  // Full viewport below the sticky header.
+  min-height: calc(100vh - var(--header-height));
+  min-height: calc(100svh - var(--header-height));
   overflow: hidden;
 }
 

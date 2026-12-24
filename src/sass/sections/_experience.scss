@@ -5,10 +5,14 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: 100vh;
-  min-height: 100dvh;
-  padding-bottom: calc(var(--section-padding) + var(--header-height) + 1px);
-  scroll-margin-top: 1px;
+  min-height: calc(100vh - var(--header-height));
+  min-height: calc(100svh - var(--header-height));
+  padding-block: clamp(1.25rem, 2.6vh, 2.25rem);
+  scroll-margin-top: var(--header-height);
+
+  .section-head {
+    margin-bottom: clamp(1.15rem, 2vw, 1.6rem);
+  }
 }
 
 .exp-grid {
@@ -46,7 +50,7 @@
   display: grid;
   grid-template-columns: 7.5rem minmax(0, 1fr);
   column-gap: 1.5rem;
-  padding-block: 1.4rem;
+  padding-block: clamp(0.95rem, 1.8vh, 1.4rem);
   border-bottom: 1px solid var(--hairline);
 
   @include mq($bp-sm) {
@@ -116,7 +120,7 @@
 
 .exp-edu {
   min-width: 0;
-  padding: clamp(1.35rem, 2.5vw, 1.85rem);
+  padding: clamp(1.15rem, 2.5vw, 1.85rem);
   border: 1px solid var(--hairline);
   border-radius: var(--radius-control);
   background-color: var(--panel);
@@ -133,8 +137,8 @@
 }
 
 .edu-item {
-  margin-top: 1.15rem;
-  padding-top: 1.15rem;
+  margin-top: clamp(0.85rem, 2.5vw, 1.15rem);
+  padding-top: clamp(0.85rem, 2.5vw, 1.15rem);
   border-top: 1px solid var(--hairline);
 
   &:first-child {

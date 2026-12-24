@@ -16,7 +16,8 @@ $bp-lg: 960px;
   --font-display: "Zilla Slab", "Spline Sans", Georgia, serif;
 
   --container: 1140px;
-  --header-height: 64px;
+  // Actual rendered height of the sticky navbar, including its bottom hairline.
+  --header-height: 65px;
 
   --radius-control: 6px;
 

@@ -5,15 +5,14 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: 100vh;
-  min-height: 100dvh;
-  padding-block: clamp(2rem, 2.6vw, 2.5rem);
-  padding-bottom: calc(clamp(2rem, 2.6vw, 2.5rem) + var(--header-height) + 1px);
-  scroll-margin-top: 1px;
+  min-height: calc(100vh - var(--header-height));
+  min-height: calc(100svh - var(--header-height));
+  padding-block: clamp(1.25rem, 2.6vh, 2.25rem);
+  scroll-margin-top: var(--header-height);
 }
 
 .section-head.projects__head {
-  margin-bottom: clamp(1.15rem, 1.8vw, 1.5rem);
+  margin-bottom: clamp(0.85rem, 1.4vw, 1.15rem);
 
   .section-head__intro {
     max-width: 48rem;
@@ -108,7 +107,7 @@
 .projects__track {
   display: flex;
   gap: 1.25rem;
-  padding-block: 0.25rem 0.5rem;
+  padding-block: 0.1rem 0.3rem;
   overflow-x: auto;
   overflow-y: hidden;
   border-radius: var(--radius-control);
@@ -185,7 +184,7 @@
 }
 
 .project-card__media {
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 5 / 4;
   margin: 0;
   padding: 0;
   overflow: hidden;
@@ -205,29 +204,29 @@
   flex: 1;
   flex-direction: column;
   min-width: 0;
-  padding: 0.9rem 1rem 0.85rem;
+  padding: 0.8rem 0.95rem 0.75rem;
 }
 
 .project-card__title {
   color: var(--text);
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   font-weight: 600;
   line-height: 1.2;
   transition: color 0.2s var(--ease);
 }
 
 .project-card__desc {
-  margin-top: 0.4rem;
+  margin-top: 0.35rem;
   color: var(--muted);
-  font-size: 0.9rem;
-  line-height: 1.55;
+  font-size: 0.88rem;
+  line-height: 1.5;
 }
 
 .project-card__footer {
   display: flex;
   flex-direction: column;
   margin-top: auto;
-  padding-top: 0.5rem;
+  padding-top: 0.4rem;
 }
 
 .project-card__stack {
@@ -243,5 +242,5 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.1rem 0.85rem;
-  padding-top: 0.25rem;
+  padding-top: 0.15rem;
 }

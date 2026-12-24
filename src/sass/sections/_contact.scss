@@ -6,7 +6,7 @@
   flex: 1;
   align-items: center;
   padding-block: clamp(2.25rem, 6vh, 3.75rem);
-  scroll-margin-top: 1px;
+  scroll-margin-top: var(--header-height);
 
   // Compact rhythm on short laptop viewports so the grid + footer fit
   // the viewport below the sticky header without clipping.
